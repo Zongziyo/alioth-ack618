@@ -84,6 +84,11 @@ jobs:
           git -C "$RUNNER_TEMP/ack-6.18" reset --hard HEAD
           git -C "$RUNNER_TEMP/ack-6.18" clean -fd
 
+      - name: Integrate SUSFS (simonpunk/susfs4ksu gki-android16-6.12 + 6.18 hand-fixes)
+        env:
+          SRC: ${{ runner.temp }}/ack-6.18
+        run: bash scripts/apply-susfs-6.18.sh
+
       - name: Build ACK 6.18 Image (full + console embedded DTB), msm_kgsl.ko, and alioth DTBs
         env:
           SRC: ${{ runner.temp }}/ack-6.18
