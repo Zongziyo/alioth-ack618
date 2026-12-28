@@ -105,6 +105,20 @@ jobs:
           KBUILD_BUILD_HOST: "alioth"
         run: bash scripts/build-ci.sh 2>&1 | tee /tmp/build.log
 
+      - name: Dump build log summary to ci-logs
+        if: always()
+        run: |
+          mkdir -p ci-logs
+          {
+            echo "# build log for run ${GITHUB_RUN_NUMBER} sha ${GITHUB_SHA}"
+            echo "## markers"
+            grep -nE '^=== |^Verified|^ERROR|^ccache|^[0-9]+ .+\.[ch]$|Image|msm_kgsl' /tmp/build.log | head -120 || echo "(no match)"
+            echo
+            echo "## tail 200"
+            tail -200 /tmp/build.log || true
+          } > ci-logs/build-log-run-${GITHUB_RUN_NUMBER}.txt
+          ls -lh ci-logs/build-log-run-${GITHUB_RUN_NUMBER}.txt
+
       - name: Publish build errors back to the repo
         if: failure()
         run: |
@@ -121,7 +135,7 @@ jobs:
           } > "$out"
           git config user.name  ci-bot
           git config user.email ci-bot@users.noreply.github.com
-          git add "$out"
+          git add -f "$out" ci-logs/build-log-run-${GITHUB_RUN_NUMBER}.txt || true
           git commit -m "ci: errors for run ${GITHUB_RUN_NUMBER} [no ci]" || exit 0
           git push
 
@@ -136,9 +150,6 @@ jobs:
             echo
             echo "## find dist -type f -printf size path"
             find dist -type f -printf '%10s  %p\n' 2>/dev/null | sort -n || true
-            echo
-            echo "## git status dist"
-            git status --porcelain dist | head -40 || true
           } > ci-logs/dist-ls-run-${GITHUB_RUN_NUMBER}.txt
           git config user.name  ci-bot
           git config user.email ci-bot@users.noreply.github.com
