@@ -15,8 +15,9 @@ on:
     branches: [main]
 
 # The failure-dump step commits back to this repo, so the workflow token needs
-# write access. Its commit message carries the no-ci marker so it never
-# re-triggers the build; handler commit messages must stay marker-free.
+# write access. That bot commit carries the no-ci marker so it never
+# re-triggers the build. Handler (human/push_files) commit messages must stay
+# free of any such bracketed marker, or the push silently produces no run.
 permissions:
   contents: write
 
@@ -121,7 +122,7 @@ jobs:
           git config user.name  ci-bot
           git config user.email ci-bot@users.noreply.github.com
           git add "$out"
-          git commit -m "ci: errors for run ${GITHUB_RUN_NUMBER} detector" -m "Automated failure digest; marker deliberately omitted so a human can retrigger manually." || exit 0
+          git commit -m "ci: errors for run ${GITHUB_RUN_NUMBER} [no ci]" || exit 0
           git push
 
       - name: Upload kernel, msm_kgsl.ko & DTB artifacts
