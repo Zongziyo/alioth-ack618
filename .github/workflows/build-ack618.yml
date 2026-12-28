@@ -96,6 +96,11 @@ jobs:
           SRC: ${{ runner.temp }}/ack-6.18
         run: bash scripts/apply-susfs-6.18.sh
 
+      - name: Adapt SUSFS sources to ACK 6.18 APIs (selinux cred split, task_mmu)
+        env:
+          SRC: ${{ runner.temp }}/ack-6.18
+        run: python3 scripts/susfs-618-adapt.py
+
       - name: Build ACK 6.18 Image (full + console embedded DTB), msm_kgsl.ko, and alioth DTBs
         env:
           SRC: ${{ runner.temp }}/ack-6.18
