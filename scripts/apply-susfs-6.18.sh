@@ -3,8 +3,9 @@
 # hqqian/alioth-ack618 所用的 psyche ACK 6.18 内核树（Redmi K40 / alioth）。
 #
 # 上游没有 6.18 分支，最高是 gki-android16-6.12。本地在 psyche@3d76c57d 上实测：
-# 138 个 hunk 中 133 个可直接或 fuzz 应用，仅 5 处冲突需 6.18 人工适配
-# （fs/namespace.c x2、fs/stat.c x2、scripts/kallsyms.c x1），本脚本内联了这 5 处改写。
+# 138 个 hunk 中 133 个可直接或 fuzz 应用，5 处冲突需 6.18 人工适配
+# （fs/namespace.c x2、fs/stat.c x2、scripts/kallsyms.c x1），另有 2 处 fuzz 造成的
+# 错位需纠正（kallsyms 选项行被插到 main() 之后、link-vmlinux 的 kallsymopt 顺序反了）。
 # 幂等：可在干净 checkout 上重复执行。
 set -euo pipefail
 
@@ -48,7 +49,7 @@ def fix(rel, pairs):
             raise SystemExit("FATAL: %s: anchor not found for %s" % (rel, tag))
     open(p, "w", encoding="utf-8").write(s)
 
-# 1) scripts/kallsyms.c —— 变量声明 + usage 串（hunk 因 6.18 的 usage 文本不同被拒）
+# 1) scripts/kallsyms.c —— 变量声明 + usage 串 + 纠正 fuzz 错位的选项行
 fix("scripts/kallsyms.c", [
  ("static unsigned char best_table_len[256];\n",
   "static unsigned char best_table_len[256];\n\nstatic int ksu_susfs_symbol_hide;\n",
@@ -56,6 +57,12 @@ fix("scripts/kallsyms.c", [
  ('fprintf(stderr, "Usage: kallsyms [--all-symbols] in.map > out.S\\n");',
   'fprintf(stderr, "Usage: kallsyms [--all-symbols] [--ksu-susfs-symbol-hide] in.map > out.S\\n");',
   "usage string"),
+ ("\treturn 0;\n}\n\t\t\t{\"ksu-susfs-symbol-hide\",  no_argument, &ksu_susfs_symbol_hide,     1},\n",
+  "\treturn 0;\n}\n", "drop dangling option row"),
+ ("\t\t\t{\"all-symbols\",     no_argument, &all_symbols,     1},\n\t\t\t{},\n",
+  "\t\t\t{\"all-symbols\",     no_argument, &all_symbols,     1},\n"
+  "\t\t\t{\"ksu-susfs-symbol-hide\",  no_argument, &ksu_susfs_symbol_hide,     1},\n"
+  "\t\t\t{},\n", "insert option row into long_options"),
 ])
 
 # 2) fs/namespace.c —— mnt_alloc_group_id / vfs_create_mount
@@ -155,6 +162,18 @@ fix("fs/stat.c", [
   "\treturn ret;\n}\n",
   "vfs_fstat hook"),
 ])
+
+# 4) scripts/link-vmlinux.sh —— --ksu-susfs-symbol-hide 必须传进 kallsyms 调用
+fix("scripts/link-vmlinux.sh", [
+ ("\tscripts/kallsyms ${kallsymopt} \"${1}\" > \"${2}.S\"\n\n\tinfo AS \"${2}.o\"\n"
+  "\tif is_enabled CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS; then\n"
+  "\t\tkallsymopt=\"${kallsymopt} --ksu-susfs-symbol-hide\"\n\tfi\n",
+  "\tif is_enabled CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS; then\n"
+  "\t\tkallsymopt=\"${kallsymopt} --ksu-susfs-symbol-hide\"\n\tfi\n"
+  "\tscripts/kallsyms ${kallsymopt} \"${1}\" > \"${2}.S\"\n\n\tinfo AS \"${2}.o\"\n",
+  "reorder kallsymopt before kallsyms call"),
+])
+
 print("  hand-fixes done")
 PY
 fi
