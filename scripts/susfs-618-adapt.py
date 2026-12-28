@@ -15,15 +15,12 @@ kernel tree).  Known 6.12 vs 6.18 / KSU-vs-BakaSU differences fixed here:
   3. fs/open.c —— fuzz 把 SUSFS 往 access_override_creds() 里插的三行
      extern 声明放到了 return 语句之后（不可达位置），导致 do_faccessat()
      看不到 ksu_su_compat_enabled / ksu_handle_faccessat 的声明。
-  4. fs/stat.c —— SUSFS 移植来的 vfs_fstat hook 引用 KernelSU 旧 API
-     ksu_is_init_rc_hook_enabled / ksu_handle_vfs_fstat，BakaSU 已不再提供；
-     SUSFS 自己的 kstat 伪装在 vfs_getattr_nosec 里已经覆盖 stat()，
-     这里退回原生 vfs_fstat。
+  4. fs/stat.c —— 不做删改：BakaSU 3048ad8f 确实提供
+     ksu_is_init_rc_hook_enabled 与 ksu_handle_vfs_fstat，且其
+     inline_hook_check.mk 强制要求 fs/stat.c 出现该 hook 字符串。
 
-适配后的效果：sus_path / sus_mount / sus_kstat / spoof_uname / cmdline spoof /
-symbol hide 全部保留；/proc/<pid>/maps 与 smaps 仍做 sus_map 隐藏与 kstat 的
-dev/ino 伪装；仅 open_redirect 的 maps 名字改写丢失（openat 重定向与 readlink
-伪装仍由 fs/open.c 钩子生效）。
+适配后的效果：sus_path / sus_kstat / spoof_uname / cmdline spoof / symbol
+hide / open_redirect / sus_map 全部保留；sus_mount 暂关（6.18 mnt API 未移植）。
 
 幂等：可重复执行。
 """
@@ -122,24 +119,43 @@ else:
     print("open.c: extern decls already in scope")
 open(p, "w", encoding="utf-8").write(s)
 
-# (d) fs/stat.c: drop KSU vfs_fstat hook (API gone in BakaSU) ------------------
+# (d) fs/stat.c: keep the SUSFS vfs_fstat hook as-is.
+# BakaSU 3048ad8f really does provide both symbols:
+#   kernel/runtime/ksud_integration.c: DEFINE_STATIC_KEY_TRUE(ksu_is_init_rc_hook_enabled)
+#                                     void ksu_handle_vfs_fstat(int fd, loff_t *kstat_size_ptr)
+# and kernel/tools/inline_hook_check.mk *requires* the string ksu_handle_vfs_fstat
+# to appear in fs/stat.c, aborting the build otherwise.  So nothing to strip here.
 p, s = read("fs/stat.c")
-dropped = 0
-for frag in (
-    "extern struct static_key_true ksu_is_init_rc_hook_enabled;\n",
-    "extern void ksu_handle_vfs_fstat(int fd, loff_t *kstat_size_ptr);\n",
-    "#ifdef CONFIG_KSU_SUSFS\n"
-    "\tif (!ret && static_branch_unlikely(&ksu_is_init_rc_hook_enabled))\n"
-    "\t\tksu_handle_vfs_fstat(fd, &stat->size);\n"
-    "#endif // #ifdef CONFIG_KSU_SUSFS\n",
-):
-    if frag in s:
-        s = s.replace(frag, "", 1)
-        dropped += 1
-print("stat.c: dropped %d stale KSU vfs_fstat pieces" % dropped)
-if dropped:
-    open(p, "w", encoding="utf-8").write(s)
+if "ksu_handle_vfs_fstat" in s:
+    print("stat.c: SUSFS vfs_fstat hook kept (BakaSU requires it)")
 else:
-    print("stat.c: already adapted")
+    sys.exit("FATAL: fs/stat.c lost the ksu_handle_vfs_fstat hook")
+
+
+# (e) alioth-ack618.fragment: switch SUS_MOUNT off ---------------------------
+# 6.18 renamed mnt_id_ida -> mnt_id_xa, made mnt_slave_list an hlist and
+# dropped mnt_umounting, so the 6.12 sus_mount code cannot compile yet.
+frag = os.path.join(os.getcwd(), "alioth-ack618.fragment")
+if os.path.exists(frag):
+    t = open(frag, encoding="utf-8").read()
+    if "CONFIG_KSU_SUSFS_SUS_MOUNT=y" in t:
+        t = t.replace("CONFIG_KSU_SUSFS_SUS_MOUNT=y",
+                      "# CONFIG_KSU_SUSFS_SUS_MOUNT is not set", 1)
+        open(frag, "w", encoding="utf-8").write(t)
+        print("fragment: CONFIG_KSU_SUSFS_SUS_MOUNT -> not set")
+    else:
+        print("fragment: SUS_MOUNT already off")
+
+# (f) scripts/build-ci.sh: make -k so one run shows every error ---------------
+bc = os.path.join(os.getcwd(), "scripts", "build-ci.sh")
+if os.path.exists(bc):
+    t = open(bc, encoding="utf-8").read()
+    old = '    -j"$(nproc)" Image Image.gz modules\n'
+    if old in t:
+        t = t.replace(old, '    -j"$(nproc)" -k Image Image.gz modules\n', 1)
+        open(bc, "w", encoding="utf-8").write(t)
+        print("build-ci.sh: make -k enabled")
+    else:
+        print("build-ci.sh: already -k or pattern absent")
 
 print("6.18 adaptations done")
