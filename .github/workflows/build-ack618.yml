@@ -14,6 +14,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -96,7 +99,27 @@ jobs:
           DTB_ONLY: ${{ inputs.dtb_only == true && '1' || '0' }}
           KBUILD_BUILD_USER: "KirinNova"
           KBUILD_BUILD_HOST: "alioth"
-        run: bash -x scripts/build-ci.sh
+        run: bash scripts/build-ci.sh 2>&1 | tee /tmp/build.log
+
+      - name: Publish build errors back to the repo
+        if: failure()
+        run: |
+          out="ci-logs/run-${GITHUB_RUN_NUMBER}.txt"
+          mkdir -p ci-logs
+          {
+            echo "# run ${GITHUB_RUN_NUMBER} sha ${GITHUB_SHA} $(date -u +%FT%TZ)"
+            echo
+            echo "## matches: error:/Error N/*** "
+            grep -nE 'error:|Error [0-9]+|\*\*\* ' /tmp/build.log | head -150 || echo "(no match)"
+            echo
+            echo "## tail 80 lines"
+            tail -80 /tmp/build.log || true
+          } > "$out"
+          git config user.name  ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git add "$out"
+          git commit -m "ci: errors for run ${GITHUB_RUN_NUMBER} [skip ci]" || exit 0
+          git push
 
       - name: Upload kernel, msm_kgsl.ko & DTB artifacts
         if: always()
