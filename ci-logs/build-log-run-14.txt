@@ -1,0 +1,226 @@
+# build log for run 14 sha 6df66664c91d3ad9d1c0fc867b9fa28501dc77df
+## markers
+1:=== Kernel release target: 6.18.68-Ikun-KirinNova | Build timestamp: Mon Dec 28 22:18:05 CST 2026 ===
+2:=== Using system Clang: Ubuntu clang version 18.1.3 (1ubuntu1) ===
+4:=== Installing QSEECOM + shmbridge + /dev/ion shim ===
+5:=== Installing QSEECOM headers ===
+6:=== Exporting qcom_scm_qseecom_call from qcom_scm.c ===
+7:=== Installing QSEECOM + shmbridge + ion_compat sources ===
+9:=== QSEECOM install complete ===
+10:=== Adapting psyche SM8250-AC display/SDE/DSI/PHY/clocks/ICE/UFS/ext-kgsl for alioth ===
+30:=== Patching SM8250 GPI / MSM VMA / SimpleDRM / UBWC ===
+37:=== Installing Redmi K40 (alioth) Panel (AMS667XX01), Touch (FT8756 SPI), and shared SM8250 drivers ===
+43:=== Applying alioth Tertiary TDM audio patches (if applicable) ===
+45:=== Installing Q6Voice DT binding header (using psyche built-in SND_SOC_QDSP6_VOICE) ===
+48:=== Installing alioth Android DTS (/soc + ICE + QSEECOM + REFGEN + ext-kgsl GPU + DRM + Touch + TDM Audio) ===
+49:=== Installing embedded alioth DTB loader into arch/arm64/kernel/setup.c ===
+51:=== Applying SM8250 qcom-pon crash-to-bootloader failsafe ===
+53:=== Integrating BakaSU (KernelSU downstream, pinned 3048ad8f707e6b72bb9f49da910a1a8e703f085a) ===
+87:=== Staging built-in Adreno 650 & regulatory.db firmware into /home/runner/work/_temp/ack-6.18/firmware ===
+88:=== Configuring ACK 6.18 (gki_defconfig + alioth-ack618.fragment) ===
+527:=== Verifying key configs are built-in (=y) ===
+528:=== Building DTB (with -@ for __symbols__ so ABL dtbo applies if flashed to vendor_boot) ===
+1105:=== Hardening both DTBs (9 shadow symbols + 3x msm-id + /memory + remove PSCI domain-idle-states) ===
+1106:=== [1/3] Building Full E4 DRM+SDE Image + modules (embedded hardened full DTB) ===
+
+## tail 200
+  CC      drivers/perf/arm_pmu.o
+  AR      drivers/iio/resolver/built-in.a
+  AR      drivers/iio/temperature/built-in.a
+  AR      drivers/iio/test/built-in.a
+  AR      drivers/memory/tegra/built-in.a
+  CC [M]  drivers/iio/test/iio-test-format.o
+  AR      drivers/memory/built-in.a
+  AR      drivers/iio/trigger/built-in.a
+  CC      drivers/perf/arm_pmu_platform.o
+  CC      drivers/iio/industrialio-core.o
+  AR      drivers/ras/amd/atl/built-in.a
+  CC      drivers/ras/ras.o
+  AR      drivers/powercap/built-in.a
+  CC      drivers/perf/arm_pmuv3.o
+  AR      drivers/hwtracing/intel_th/built-in.a
+  CC      drivers/iio/industrialio-event.o
+  CC      drivers/perf/arm_brbe.o
+  AR      drivers/android/binder/built-in.a
+  CC [M]  drivers/android/tests/binder_alloc_kunit.o
+  CC      drivers/iio/inkern.o
+  CC [M]  drivers/perf/dwc_pcie_pmu.o
+  CC      drivers/ras/debugfs.o
+  CC      drivers/android/binderfs.o
+  CC      drivers/android/binder.o
+  CC      drivers/iio/industrialio-buffer.o
+  AR      drivers/ras/built-in.a
+  CC      drivers/iio/industrialio-trigger.o
+  AR      drivers/perf/built-in.a
+  CC      drivers/android/binder_alloc.o
+  AR      drivers/nvmem/layouts/built-in.a
+  CC      drivers/nvmem/core.o
+  AR      drivers/iio/built-in.a
+  CC      drivers/nvmem/layouts.o
+  CC      drivers/mux/core.o
+  CC      drivers/android/binder_netlink.o
+  CC      drivers/interconnect/qcom/icc-common.o
+  CC      drivers/android/binder_pick.o
+  AR      drivers/mux/built-in.a
+  CC      drivers/nvmem/qfprom.o
+  CC      drivers/interconnect/core.o
+  CC      drivers/interconnect/qcom/bcm-voter.o
+  AR      drivers/nvmem/built-in.a
+  AR      drivers/accel/built-in.a
+  CC      drivers/interconnect/qcom/osm-l3.o
+  CC      drivers/android/vendor_hooks.o
+  CC      drivers/android/debug_kinfo.o
+-- BakaSU version code: 35345
+-- BakaSU version name: v1.0.0-3048ad8f
+-- Supported Managers: KernelSU Official, KOWSU, BakaSU 
+-- KERNEL_VERSION: 6.18
+-- KERNEL_TYPE: GKI 2.0
+-- BakaSU: using SuSFS Inline hook
+-- You are using SUSFS, if you face any issues, please MAKE SURE you are using LATEST SUSFS KERNEL SIDE before submit issue to BakaSU.
+-- We keep tracking simonpunk's latest changes, and don't maintain ANY backward compatibility for old version of susfs.
+-- BakaSU/susfs_inline: ksu_handle_setresuid found
+-- BakaSU/susfs_inline: ksu_handle_execveat found
+-- BakaSU/susfs_inline: ksu_handle_faccessat found
+-- BakaSU/susfs_inline: ksu_handle_sys_read found
+  CC      drivers/interconnect/qcom/icc-rpmh.o
+-- BakaSU/susfs_inline: ksu_handle_stat found
+-- BakaSU/susfs_inline: ksu_handle_vfs_fstat found
+-- BakaSU/susfs_inline: ksu_handle_sys_reboot found
+-- BakaSU/susfs_inline: ksu_handle_input_handle_event found
+-- BakaSU/susfs_feature_check: selinux_hide manual hook found
+
+-- SUSFS_VERSION: v2.4.0
+-- BakaSU/compat: current_sid found
+-- BakaSU/compat: selinux_state found
+-- BakaSU/compat: strncpy found
+-- BakaSU/compat: kernel_read found
+-- BakaSU/compat: kernel_write found
+-- BakaSU/compat: seccomp_filter_count found
+-- BakaSU/compat: put_seccomp_filter found
+-- BakaSU/compat: security_inode_init_security_anon found
+-- BakaSU/compat: anon_inode_create_getfd found
+-- BakaSU/compat: file_inode() found
+-- BakaSU/compat: __flush_dcache_area not found
+-- BakaSU/compat: policy_mutex found
+-- BakaSU/compat: ns_get_path found
+-- BakaSU/compat: modern dentry_open found
+-- BakaSU/compat: found __NR_compat32_syscalls
+-- BakaSU/compat: ext4_unregister_sysfs found
+-- BakaSU/compat: f_op->read_iter found
+-- BakaSU/compat: iterate_dir found
+-- BakaSU/compat: modern static_key_interface found
+-- BakaSU/compat: d_inode found
+-- BakaSU/compat: inode_lock found
+-- BakaSU/compat: modern errno file found
+-- BakaSU/compat: minmax.h found
+-- BakaSU/compat: overflow.h found
+-- BakaSU/compat: modern proc ns header file found
+-- BakaSU/compat: found modern selinux policydb
+-- BakaSU/compat: found sidtab as reference
+-- BakaSU/compat: found required provide lsm name
+-- BakaSU/compat: found selinux status variables in selinux_state
+-- BakaSU/compat: found selinux_policy struct
+-- BakaSU/compat: found hashtabs is a struct instead of pointer
+-- BakaSU/compat: found symtab_search function
+-- BakaSU/compat: found hashtab_key_params function
+-- BakaSU/compat: found filename_trans_key function
+-- BakaSU/compat: found security_add_hooks
+-- BakaSU/compat: constify bprm parameter in security_bprm_committed_creds found
+-- BakaSU/compat: key need perm as enum found
+-- BakaSU/compat: modern dentry_open found
+-- BakaSU/compat: extended_perms found
+-- BakaSU/compat: stricter mls_context_to_sid found
+-- BakaSU/compat: found KERNEL_PARAM_OPS_FL_NOARG
+-- BakaSU/compat: found 6.3 inode_setxattr prototype
+-- BakaSU/compat: found isec LABEL_INITIALIZED
+-- BakaSU/compat: found audit_context func
+-- BakaSU/compat: strscpy found
+-- BakaSU/compat: strscpy_pad found
+  HOSTCC  drivers/kernelsu/tools/code_generation/syscall_no/syscall_no
+  CC      drivers/kernelsu/preinit/preinit.o
+  CC      drivers/interconnect/bulk.o
+  CC      drivers/interconnect/qcom/sm8250.o
+  CC      drivers/kernelsu/preinit/runner.elf
+  CC [M]  drivers/pps/pps.o
+  AR      drivers/interconnect/qcom/built-in.a
+  CC      drivers/interconnect/debugfs-client.o
+  CC      drivers/interconnect/icc-clk.o
+  AR      drivers/android/built-in.a
+  CC [M]  drivers/pps/kapi.o
+  GEN     drivers/kernelsu/compat/syscall_no.h
+  CC      drivers/kernelsu/core/init.o
+  CC [M]  drivers/pps/sysfs.o
+  CC      drivers/kernelsu/policy/allowlist.o
+  AR      drivers/interconnect/built-in.a
+  CC      drivers/kernelsu/policy/app_profile.o
+  LD [M]  drivers/pps/pps_core.o
+  CC [M]  drivers/thunderbolt/nhi.o
+  CC [M]  drivers/gnss/core.o
+  CC [M]  drivers/thunderbolt/nhi_ops.o
+  CC      drivers/kernelsu/policy/feature.o
+  CC [M]  drivers/thunderbolt/ctl.o
+  LD [M]  drivers/gnss/gnss.o
+  CC      drivers/kernelsu/policy/uid_policy.o
+  CC      drivers/kernelsu/feature/sucompat.o
+  CC [M]  drivers/thunderbolt/tb.o
+  CC      drivers/kernelsu/feature/kernel_umount.o
+  CC [M]  drivers/thunderbolt/switch.o
+  CC      drivers/kernelsu/feature/sulog.o
+  CC [M]  drivers/thunderbolt/cap.o
+  CC [M]  drivers/thunderbolt/path.o
+  CC      drivers/kernelsu/feature/adb_root.o
+  CC [M]  drivers/thunderbolt/tunnel.o
+  CC      drivers/kernelsu/feature/selinux_hide/selinux_hide.o
+  CC [M]  drivers/thunderbolt/eeprom.o
+  CC      drivers/kernelsu/feature/shell_su_adb_only.o
+  CC [M]  drivers/thunderbolt/domain.o
+  CC      drivers/kernelsu/feature/module_blacklist.o
+  CC [M]  drivers/thunderbolt/dma_port.o
+  CC      drivers/kernelsu/hook/setuid_hook.o
+  CC [M]  drivers/thunderbolt/icm.o
+  CC      drivers/kernelsu/feature/dynamic_manager.o
+  CC [M]  drivers/thunderbolt/property.o
+  CC      drivers/kernelsu/manager/apk_sign.o
+  CC [M]  drivers/thunderbolt/xdomain.o
+  CC      drivers/kernelsu/manager/throne_tracker.o
+  CC [M]  drivers/thunderbolt/lc.o
+  CC      drivers/kernelsu/manager/manager.o
+  CC      drivers/kernelsu/compat/kernel_compat.o
+  CC [M]  drivers/thunderbolt/tmu.o
+  CC      drivers/kernelsu/infra/su_mount_ns.o
+  CC [M]  drivers/thunderbolt/usb4.o
+  CC [M]  drivers/thunderbolt/usb4_port.o
+  CC      drivers/kernelsu/infra/seccomp_cache.o
+  CC [M]  drivers/thunderbolt/nvm.o
+  CC      drivers/kernelsu/infra/file_wrapper.o
+  CC [M]  drivers/thunderbolt/retimer.o
+  CC [M]  drivers/thunderbolt/quirks.o
+  CC      drivers/kernelsu/infra/event_queue.o
+  CC [M]  drivers/thunderbolt/clx.o
+  CC [M]  drivers/thunderbolt/debugfs.o
+  CC      drivers/kernelsu/runtime/boot_event.o
+  CC      drivers/kernelsu/runtime/ksud_integration.o
+  LD [M]  drivers/thunderbolt/thunderbolt.o
+  CC      drivers/kernelsu/infra/btf_parser.o
+  CC      drivers/kernelsu/selinux/inode.o
+  CC      drivers/kernelsu/selinux/selinux.o
+  CC      drivers/kernelsu/selinux/sepolicy.o
+  CC      drivers/kernelsu/selinux/rules.o
+  CC      drivers/kernelsu/sulog/event.o
+  CC      drivers/kernelsu/sulog/fd.o
+  CC      drivers/kernelsu/supercall/dispatch.o
+  CC      drivers/kernelsu/supercall/perm.o
+  CC      drivers/kernelsu/supercall/supercall.o
+  CC      drivers/kernelsu/compat/apatch_conflict.o
+  CC      drivers/kernelsu/hook/arm64/patch_memory.o
+  CC      drivers/kernelsu/infra/symbol_resolver.o
+  CC      drivers/kernelsu/hook/lsm_hook_magic.o
+  CC      drivers/kernelsu/manager/pkg_observer.o
+  AS      drivers/kernelsu/preinit/blob.o
+  AR      drivers/kernelsu/built-in.a
+  AR      drivers/built-in.a
+make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
