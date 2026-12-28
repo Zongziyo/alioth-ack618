@@ -1,0 +1,13 @@
+# dist listing for run 8
+## ls -lh dist
+total 640K
+-rw-r--r-- 1 runner runner 239K Dec 28 13:31 effective.config
+-rw-r--r-- 1 runner runner 198K Dec 28 13:31 sm8250-xiaomi-alioth-ack618-console.dtb
+-rw-r--r-- 1 runner runner 198K Dec 28 13:31 sm8250-xiaomi-alioth-ack618.dtb
+
+## find dist -type f -printf size path
+    201870  dist/sm8250-xiaomi-alioth-ack618-console.dtb
+    201870  dist/sm8250-xiaomi-alioth-ack618.dtb
+    244641  dist/effective.config
+
+## git status dist
