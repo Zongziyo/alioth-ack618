@@ -96,12 +96,14 @@ jobs:
           DTB_ONLY: ${{ inputs.dtb_only == true && '1' || '0' }}
           KBUILD_BUILD_USER: "KirinNova"
           KBUILD_BUILD_HOST: "alioth"
-        run: bash scripts/build-ci.sh
+        run: bash -x scripts/build-ci.sh
 
       - name: Upload kernel, msm_kgsl.ko & DTB artifacts
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: alioth-ack618-${{ github.run_number }}
           path: |
             dist/*
+          if-no-files-found: warn
           retention-days: 14
