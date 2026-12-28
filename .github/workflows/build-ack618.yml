@@ -128,10 +128,22 @@ jobs:
       - name: Publish dist into repo (artifacts)
         if: success()
         run: |
-          ls -lh dist || true
+          mkdir -p ci-logs
+          {
+            echo "# dist listing for run ${GITHUB_RUN_NUMBER}"
+            echo "## ls -lh dist"
+            ls -lh dist || true
+            echo
+            echo "## find dist -type f -printf size path"
+            find dist -type f -printf '%10s  %p\n' 2>/dev/null | sort -n || true
+            echo
+            echo "## git status dist"
+            git status --porcelain dist | head -40 || true
+          } > ci-logs/dist-ls-run-${GITHUB_RUN_NUMBER}.txt
           git config user.name  ci-bot
           git config user.email ci-bot@users.noreply.github.com
           git add -f dist || true
+          git add -f ci-logs || true
           git commit -m "ci: dist for run ${GITHUB_RUN_NUMBER} [no ci]" || exit 0
           git push || true
 
