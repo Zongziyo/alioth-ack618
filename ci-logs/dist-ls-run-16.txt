@@ -1,0 +1,21 @@
+# dist listing for run 16
+## ls -lh dist
+total 121M
+-rwxr-xr-x 1 runner runner  50M Dec 28 15:14 Image-console
+-rwxr-xr-x 1 runner runner  50M Dec 28 15:13 Image-full
+-rw-r--r-- 1 runner runner  18M Dec 28 15:13 Image.gz
+-rw-r--r-- 1 runner runner 1.2M Dec 28 15:13 Module.symvers
+-rw-r--r-- 1 runner runner 239K Dec 28 14:59 effective.config
+-rw-r--r-- 1 runner runner 3.3M Dec 28 15:13 msm_kgsl.ko
+-rw-r--r-- 1 runner runner 198K Dec 28 14:59 sm8250-xiaomi-alioth-ack618-console.dtb
+-rw-r--r-- 1 runner runner 198K Dec 28 14:59 sm8250-xiaomi-alioth-ack618.dtb
+
+## find dist -type f -printf size path
+    201870  dist/sm8250-xiaomi-alioth-ack618-console.dtb
+    201870  dist/sm8250-xiaomi-alioth-ack618.dtb
+    244663  dist/effective.config
+   1183796  dist/Module.symvers
+   3361985  dist/msm_kgsl.ko
+  18014229  dist/Image.gz
+  51759112  dist/Image-console
+  51759112  dist/Image-full
