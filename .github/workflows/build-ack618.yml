@@ -103,7 +103,9 @@ jobs:
           DTB_ONLY: '0'
           KBUILD_BUILD_USER: "KirinNova"
           KBUILD_BUILD_HOST: "alioth"
-        run: bash scripts/build-ci.sh 2>&1 | tee /tmp/build.log
+        run: |
+          set -o pipefail
+          bash scripts/build-ci.sh 2>&1 | tee /tmp/build.log
 
       - name: Dump build log summary to ci-logs
         if: always()
