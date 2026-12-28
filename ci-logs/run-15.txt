@@ -1,0 +1,106 @@
+# run 15 sha ee57a05e323490b4454aff6438832cb482231ff9 2026-12-28T14:52:18Z
+
+## matches
+4117:../ack-6.18/fs/namespace.c:288:2: error: expected identifier or '('
+4120:../ack-6.18/fs/namespace.c:335:38: error: incompatible pointer types passing 'u64 *' (aka 'unsigned long long *') to parameter of type 'const atomic64_t *' [-Werror,-Wincompatible-pointer-types]
+4126:../ack-6.18/fs/namespace.c:361:18: error: incompatible pointer types passing 'struct hlist_head *' to parameter of type 'struct list_head *' [-Werror,-Wincompatible-pointer-types]
+4132:../ack-6.18/fs/namespace.c:362:18: error: incompatible pointer types passing 'struct hlist_node *' to parameter of type 'struct list_head *' [-Werror,-Wincompatible-pointer-types]
+4138:../ack-6.18/fs/namespace.c:364:24: error: no member named 'mnt_umounting' in 'struct mount'; did you mean 'mnt_umount'?
+4145:../ack-6.18/fs/namespace.c:389:24: error: use of undeclared identifier 'mnt_id_ida'; did you mean 'mnt_id_xa'?
+4152:../ack-6.18/fs/namespace.c:398:38: error: incompatible pointer types passing 'u64 *' (aka 'unsigned long long *') to parameter of type 'const atomic64_t *' [-Werror,-Wincompatible-pointer-types]
+4158:../ack-6.18/fs/namespace.c:424:18: error: incompatible pointer types passing 'struct hlist_head *' to parameter of type 'struct list_head *' [-Werror,-Wincompatible-pointer-types]
+4164:../ack-6.18/fs/namespace.c:425:18: error: incompatible pointer types passing 'struct hlist_node *' to parameter of type 'struct list_head *' [-Werror,-Wincompatible-pointer-types]
+4170:../ack-6.18/fs/namespace.c:427:24: error: no member named 'mnt_umounting' in 'struct mount'; did you mean 'mnt_umount'?
+4177:../ack-6.18/fs/namespace.c:4171:2: error: use of undeclared identifier 'copy_flags'
+4202:make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:291: fs/namespace.o] Error 1
+4203:make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: fs] Error 2
+4204:make[3]: *** Waiting for unfinished jobs....
+6461:/home/runner/work/_temp/ack-6.18/KernelSU/kernel/tools/inline_hook_check.mk:53: *** You should integrate BakaSU in your kernel. .  Stop.
+6462:make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: drivers/kernelsu] Error 2
+6464:make[4]: *** Waiting for unfinished jobs....
+6478:make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: drivers] Error 2
+6479:make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+6480:make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+6482:make: *** [Makefile:266: __sub-make] Error 2
+
+## tail 80 lines
+  CC      drivers/hid/wacom_sys.o
+  AR      drivers/devfreq/built-in.a
+  CC      drivers/perf/arm_pmu.o
+  AR      drivers/iio/trigger/built-in.a
+  CC      drivers/iio/industrialio-core.o
+  AR      drivers/powercap/built-in.a
+  CC      drivers/hid/hid-wiimote-core.o
+  CC      drivers/perf/arm_pmu_platform.o
+  AR      drivers/ras/amd/atl/built-in.a
+  CC      drivers/ras/ras.o
+  CC      drivers/iio/industrialio-event.o
+  CC      drivers/hid/hid-wiimote-modules.o
+  CC      drivers/perf/arm_pmuv3.o
+  CC      drivers/hid/hid-wiimote-debug.o
+  CC      drivers/iio/inkern.o
+  CC      drivers/perf/arm_brbe.o
+  CC      drivers/ras/debugfs.o
+  CC [M]  drivers/hid/hid-uclogic-rdesc-test.o
+  CC [M]  drivers/perf/dwc_pcie_pmu.o
+  AR      drivers/hid/built-in.a
+  AR      drivers/ras/built-in.a
+  LD [M]  drivers/hid/hid-uclogic-test.o
+  AR      drivers/hwtracing/intel_th/built-in.a
+  CC      drivers/iio/industrialio-buffer.o
+  AR      drivers/perf/built-in.a
+  AR      drivers/android/binder/built-in.a
+  CC [M]  drivers/android/tests/binder_alloc_kunit.o
+  CC      drivers/android/binderfs.o
+  AR      drivers/nvmem/layouts/built-in.a
+  CC      drivers/nvmem/core.o
+  CC      drivers/iio/industrialio-trigger.o
+  CC      drivers/android/binder.o
+  CC      drivers/mux/core.o
+  CC      drivers/nvmem/layouts.o
+  AR      drivers/iio/built-in.a
+  CC      drivers/android/binder_alloc.o
+  AR      drivers/mux/built-in.a
+  CC      drivers/nvmem/qfprom.o
+  CC      drivers/interconnect/qcom/icc-common.o
+  AR      drivers/accel/built-in.a
+  CC      drivers/interconnect/core.o
+  AR      drivers/nvmem/built-in.a
+-- BakaSU version code: 35345
+-- BakaSU version name: v1.0.0-3048ad8f
+-- Supported Managers: KernelSU Official, KOWSU, BakaSU 
+-- KERNEL_VERSION: 6.18
+-- KERNEL_TYPE: GKI 2.0
+-- BakaSU: using SuSFS Inline hook
+-- You are using SUSFS, if you face any issues, please MAKE SURE you are using LATEST SUSFS KERNEL SIDE before submit issue to BakaSU.
+-- We keep tracking simonpunk's latest changes, and don't maintain ANY backward compatibility for old version of susfs.
+-- BakaSU/susfs_inline: ksu_handle_setresuid found
+-- BakaSU/susfs_inline: ksu_handle_execveat found
+-- BakaSU/susfs_inline: ksu_handle_faccessat found
+-- BakaSU/susfs_inline: ksu_handle_sys_read found
+-- BakaSU/susfs_inline: ksu_handle_stat found
+-- You lost ksu_handle_vfs_fstat hook in your kernel
+-- Please submit issue to your SUSFS patches author.
+/home/runner/work/_temp/ack-6.18/KernelSU/kernel/tools/inline_hook_check.mk:53: *** You should integrate BakaSU in your kernel. .  Stop.
+make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: drivers/kernelsu] Error 2
+  CC      drivers/interconnect/qcom/bcm-voter.o
+make[4]: *** Waiting for unfinished jobs....
+  CC      drivers/android/binder_netlink.o
+  CC      drivers/interconnect/bulk.o
+  CC      drivers/android/binder_pick.o
+  CC      drivers/interconnect/qcom/osm-l3.o
+  CC      drivers/interconnect/debugfs-client.o
+  CC      drivers/android/vendor_hooks.o
+  CC      drivers/interconnect/qcom/icc-rpmh.o
+  CC      drivers/interconnect/icc-clk.o
+  CC      drivers/interconnect/qcom/sm8250.o
+  CC      drivers/android/debug_kinfo.o
+  AR      drivers/interconnect/qcom/built-in.a
+  AR      drivers/interconnect/built-in.a
+  AR      drivers/android/built-in.a
+make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: drivers] Error 2
+make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'

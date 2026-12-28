@@ -1,0 +1,226 @@
+# build log for run 15 sha ee57a05e323490b4454aff6438832cb482231ff9
+## markers
+1:=== Kernel release target: 6.18.68-Ikun-KirinNova | Build timestamp: Mon Dec 28 22:38:22 CST 2026 ===
+2:=== Using system Clang: Ubuntu clang version 18.1.3 (1ubuntu1) ===
+4:=== Installing QSEECOM + shmbridge + /dev/ion shim ===
+5:=== Installing QSEECOM headers ===
+6:=== Exporting qcom_scm_qseecom_call from qcom_scm.c ===
+7:=== Installing QSEECOM + shmbridge + ion_compat sources ===
+9:=== QSEECOM install complete ===
+10:=== Adapting psyche SM8250-AC display/SDE/DSI/PHY/clocks/ICE/UFS/ext-kgsl for alioth ===
+30:=== Patching SM8250 GPI / MSM VMA / SimpleDRM / UBWC ===
+37:=== Installing Redmi K40 (alioth) Panel (AMS667XX01), Touch (FT8756 SPI), and shared SM8250 drivers ===
+43:=== Applying alioth Tertiary TDM audio patches (if applicable) ===
+45:=== Installing Q6Voice DT binding header (using psyche built-in SND_SOC_QDSP6_VOICE) ===
+48:=== Installing alioth Android DTS (/soc + ICE + QSEECOM + REFGEN + ext-kgsl GPU + DRM + Touch + TDM Audio) ===
+49:=== Installing embedded alioth DTB loader into arch/arm64/kernel/setup.c ===
+51:=== Applying SM8250 qcom-pon crash-to-bootloader failsafe ===
+53:=== Integrating BakaSU (KernelSU downstream, pinned 3048ad8f707e6b72bb9f49da910a1a8e703f085a) ===
+87:=== Staging built-in Adreno 650 & regulatory.db firmware into /home/runner/work/_temp/ack-6.18/firmware ===
+88:=== Configuring ACK 6.18 (gki_defconfig + alioth-ack618.fragment) ===
+527:=== Verifying key configs are built-in (=y) ===
+528:=== Building DTB (with -@ for __symbols__ so ABL dtbo applies if flashed to vendor_boot) ===
+1105:=== Hardening both DTBs (9 shadow symbols + 3x msm-id + /memory + remove PSCI domain-idle-states) ===
+1106:=== [1/3] Building Full E4 DRM+SDE Image + modules (embedded hardened full DTB) ===
+
+## tail 200
+  CC      drivers/hid/hid-roccat.o
+  CC      drivers/soundwire/bus_type.o
+  CC      drivers/remoteproc/remoteproc_virtio.o
+  CC      drivers/rpmsg/rpmsg_char.o
+  CC      drivers/soundwire/bus.o
+  CC      drivers/hid/hid-roccat-common.o
+  CC      drivers/remoteproc/remoteproc_elf_loader.o
+  CC      drivers/rpmsg/qcom_glink_native.o
+  CC      drivers/soundwire/master.o
+  CC      drivers/hid/hid-roccat-arvo.o
+  CC      drivers/remoteproc/remoteproc_cdev.o
+  CC      drivers/soundwire/slave.o
+  CC      drivers/hid/hid-roccat-isku.o
+  CC      drivers/rpmsg/qcom_glink_ssr.o
+  CC      drivers/remoteproc/qcom_pil_info.o
+  CC      drivers/hid/hid-roccat-kone.o
+  CC      drivers/soundwire/mipi_disco.o
+  CC      drivers/rpmsg/qcom_glink_rpm.o
+  CC      drivers/hid/hid-roccat-koneplus.o
+  CC      drivers/remoteproc/qcom_common.o
+  CC      drivers/rpmsg/qcom_glink_smem.o
+  CC      drivers/soundwire/stream.o
+  CC      drivers/hid/hid-roccat-konepure.o
+  CC      drivers/remoteproc/qcom_q6v5.o
+  AR      drivers/rpmsg/built-in.a
+  CC      drivers/soundwire/sysfs_slave.o
+  CC      drivers/hid/hid-roccat-kovaplus.o
+  CC      drivers/remoteproc/qcom_q6v5_adsp.o
+  CC      drivers/hid/hid-roccat-lua.o
+  CC      drivers/soundwire/sysfs_slave_dpn.o
+  CC      drivers/hid/hid-roccat-pyra.o
+  CC      drivers/remoteproc/qcom_q6v5_pas.o
+  CC      drivers/soundwire/debugfs.o
+  AR      drivers/virt/vboxguest/built-in.a
+  CC      drivers/virt/coco/pkvm-guest/arm-pkvm-guest.o
+  CC      drivers/hid/hid-roccat-ryos.o
+  CC      drivers/soundwire/irq.o
+  CC      drivers/remoteproc/qcom_sysmon.o
+  CC      drivers/virt/coco/pkvm-guest/pkvm-device-power.o
+  AR      drivers/virt/coco/pkvm-guest/built-in.a
+  AR      drivers/virt/coco/built-in.a
+  AR      drivers/virt/gunyah/built-in.a
+  CC      drivers/virt/vmgenid.o
+  CC      drivers/soundwire/qcom.o
+  CC      drivers/hid/hid-roccat-savu.o
+  AR      drivers/virt/built-in.a
+  CC      drivers/hid/hid-sony.o
+  AR      drivers/remoteproc/built-in.a
+  AR      drivers/soundwire/built-in.a
+  AR      drivers/devfreq/event/built-in.a
+  CC      drivers/extcon/extcon.o
+  CC      drivers/devfreq/devfreq.o
+  CC      drivers/memory/tegra/mc.o
+  CC      drivers/hid/hid-steam.o
+  CC      drivers/extcon/devres.o
+  CC      drivers/hid/hid-uclogic-core.o
+  CC      drivers/memory/tegra/tegra186.o
+  CC      drivers/devfreq/devfreq-event.o
+  AR      drivers/extcon/built-in.a
+  CC      drivers/memory/tegra/tegra234.o
+  CC      drivers/hid/hid-uclogic-rdesc.o
+  AR      drivers/iio/accel/built-in.a
+  CC      drivers/iio/adc/qcom-spmi-adc5.o
+  CC      drivers/memory/tegra/tegra186-emc.o
+  CC      drivers/devfreq/governor_simpleondemand.o
+  CC      drivers/iio/adc/qcom-vadc-common.o
+  CC      drivers/devfreq/governor_performance.o
+  AR      drivers/memory/tegra/built-in.a
+  AR      drivers/memory/built-in.a
+  CC      drivers/hid/hid-uclogic-params.o
+  AR      drivers/iio/addac/built-in.a
+  CC      drivers/powercap/powercap_sys.o
+  CC      drivers/devfreq/governor_powersave.o
+  AR      drivers/iio/adc/built-in.a
+  AR      drivers/iio/afe/built-in.a
+  AR      drivers/iio/amplifiers/built-in.a
+  AR      drivers/iio/buffer/built-in.a
+  AR      drivers/iio/cdc/built-in.a
+  AR      drivers/iio/chemical/built-in.a
+  AR      drivers/iio/common/cros_ec_sensors/built-in.a
+  AR      drivers/iio/common/hid-sensors/built-in.a
+  AR      drivers/iio/common/inv_sensors/built-in.a
+  CC      drivers/devfreq/governor_userspace.o
+  AR      drivers/iio/common/ms_sensors/built-in.a
+  AR      drivers/iio/common/scmi_sensors/built-in.a
+  AR      drivers/iio/common/ssp_sensors/built-in.a
+  AR      drivers/iio/common/st_sensors/built-in.a
+  AR      drivers/iio/common/built-in.a
+  AR      drivers/iio/dac/built-in.a
+  AR      drivers/iio/dummy/built-in.a
+  CC      drivers/hid/wacom_wac.o
+  AR      drivers/iio/gyro/built-in.a
+  AR      drivers/iio/filter/built-in.a
+  AR      drivers/iio/frequency/built-in.a
+  AR      drivers/iio/health/built-in.a
+  AR      drivers/iio/humidity/built-in.a
+  AR      drivers/iio/imu/bmi160/built-in.a
+  AR      drivers/iio/imu/bmi270/built-in.a
+  AR      drivers/iio/imu/bmi323/built-in.a
+  AR      drivers/iio/imu/bno055/built-in.a
+  AR      drivers/iio/imu/inv_icm42600/built-in.a
+  AR      drivers/iio/imu/inv_mpu6050/built-in.a
+  AR      drivers/iio/imu/st_lsm6dsx/built-in.a
+  AR      drivers/iio/imu/st_lsm9ds0/built-in.a
+  AR      drivers/iio/imu/built-in.a
+  AR      drivers/iio/light/built-in.a
+  AR      drivers/iio/magnetometer/built-in.a
+  CC      drivers/powercap/idle_inject.o
+  AR      drivers/iio/multiplexer/built-in.a
+  AR      drivers/iio/orientation/built-in.a
+  CC      drivers/devfreq/governor_passive.o
+  AR      drivers/iio/position/built-in.a
+  AR      drivers/iio/potentiometer/built-in.a
+  AR      drivers/iio/potentiostat/built-in.a
+  AR      drivers/iio/pressure/built-in.a
+  AR      drivers/iio/proximity/built-in.a
+  AR      drivers/iio/resolver/built-in.a
+  AR      drivers/iio/temperature/built-in.a
+  AR      drivers/iio/test/built-in.a
+  CC [M]  drivers/iio/test/iio-test-format.o
+  CC      drivers/hid/wacom_sys.o
+  AR      drivers/devfreq/built-in.a
+  CC      drivers/perf/arm_pmu.o
+  AR      drivers/iio/trigger/built-in.a
+  CC      drivers/iio/industrialio-core.o
+  AR      drivers/powercap/built-in.a
+  CC      drivers/hid/hid-wiimote-core.o
+  CC      drivers/perf/arm_pmu_platform.o
+  AR      drivers/ras/amd/atl/built-in.a
+  CC      drivers/ras/ras.o
+  CC      drivers/iio/industrialio-event.o
+  CC      drivers/hid/hid-wiimote-modules.o
+  CC      drivers/perf/arm_pmuv3.o
+  CC      drivers/hid/hid-wiimote-debug.o
+  CC      drivers/iio/inkern.o
+  CC      drivers/perf/arm_brbe.o
+  CC      drivers/ras/debugfs.o
+  CC [M]  drivers/hid/hid-uclogic-rdesc-test.o
+  CC [M]  drivers/perf/dwc_pcie_pmu.o
+  AR      drivers/hid/built-in.a
+  AR      drivers/ras/built-in.a
+  LD [M]  drivers/hid/hid-uclogic-test.o
+  AR      drivers/hwtracing/intel_th/built-in.a
+  CC      drivers/iio/industrialio-buffer.o
+  AR      drivers/perf/built-in.a
+  AR      drivers/android/binder/built-in.a
+  CC [M]  drivers/android/tests/binder_alloc_kunit.o
+  CC      drivers/android/binderfs.o
+  AR      drivers/nvmem/layouts/built-in.a
+  CC      drivers/nvmem/core.o
+  CC      drivers/iio/industrialio-trigger.o
+  CC      drivers/android/binder.o
+  CC      drivers/mux/core.o
+  CC      drivers/nvmem/layouts.o
+  AR      drivers/iio/built-in.a
+  CC      drivers/android/binder_alloc.o
+  AR      drivers/mux/built-in.a
+  CC      drivers/nvmem/qfprom.o
+  CC      drivers/interconnect/qcom/icc-common.o
+  AR      drivers/accel/built-in.a
+  CC      drivers/interconnect/core.o
+  AR      drivers/nvmem/built-in.a
+-- BakaSU version code: 35345
+-- BakaSU version name: v1.0.0-3048ad8f
+-- Supported Managers: KernelSU Official, KOWSU, BakaSU 
+-- KERNEL_VERSION: 6.18
+-- KERNEL_TYPE: GKI 2.0
+-- BakaSU: using SuSFS Inline hook
+-- You are using SUSFS, if you face any issues, please MAKE SURE you are using LATEST SUSFS KERNEL SIDE before submit issue to BakaSU.
+-- We keep tracking simonpunk's latest changes, and don't maintain ANY backward compatibility for old version of susfs.
+-- BakaSU/susfs_inline: ksu_handle_setresuid found
+-- BakaSU/susfs_inline: ksu_handle_execveat found
+-- BakaSU/susfs_inline: ksu_handle_faccessat found
+-- BakaSU/susfs_inline: ksu_handle_sys_read found
+-- BakaSU/susfs_inline: ksu_handle_stat found
+-- You lost ksu_handle_vfs_fstat hook in your kernel
+-- Please submit issue to your SUSFS patches author.
+/home/runner/work/_temp/ack-6.18/KernelSU/kernel/tools/inline_hook_check.mk:53: *** You should integrate BakaSU in your kernel. .  Stop.
+make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: drivers/kernelsu] Error 2
+  CC      drivers/interconnect/qcom/bcm-voter.o
+make[4]: *** Waiting for unfinished jobs....
+  CC      drivers/android/binder_netlink.o
+  CC      drivers/interconnect/bulk.o
+  CC      drivers/android/binder_pick.o
+  CC      drivers/interconnect/qcom/osm-l3.o
+  CC      drivers/interconnect/debugfs-client.o
+  CC      drivers/android/vendor_hooks.o
+  CC      drivers/interconnect/qcom/icc-rpmh.o
+  CC      drivers/interconnect/icc-clk.o
+  CC      drivers/interconnect/qcom/sm8250.o
+  CC      drivers/android/debug_kinfo.o
+  AR      drivers/interconnect/qcom/built-in.a
+  AR      drivers/interconnect/built-in.a
+  AR      drivers/android/built-in.a
+make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: drivers] Error 2
+make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
