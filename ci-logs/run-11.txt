@@ -1,0 +1,107 @@
+# run 11 sha 27678ad09943da67fa8f605d15277c013de77339 2026-12-28T13:59:38Z
+
+## matches
+2605:../ack-6.18/security/selinux/hooks.c:7045:7: error: incompatible pointer types assigning to 'struct task_security_struct *' from 'struct cred_security_struct *' [-Werror,-Wincompatible-pointer-types]
+2608:../ack-6.18/security/selinux/hooks.c:7047:9: error: no member named 'exec_sid' in 'struct task_security_struct'
+2611:../ack-6.18/security/selinux/hooks.c:7049:9: error: no member named 'create_sid' in 'struct task_security_struct'
+2614:../ack-6.18/security/selinux/hooks.c:7057:9: error: no member named 'keycreate_sid' in 'struct task_security_struct'
+2617:../ack-6.18/security/selinux/hooks.c:7059:9: error: no member named 'sockcreate_sid' in 'struct task_security_struct'
+2620:../ack-6.18/security/selinux/hooks.c:7066:46: error: no member named 'sid' in 'struct task_security_struct'
+2623:../ack-6.18/security/selinux/hooks.c:7072:30: error: no member named 'sid' in 'struct task_security_struct'
+2626:../ack-6.18/security/selinux/hooks.c:7087:9: error: no member named 'sid' in 'struct task_security_struct'
+2630:make[5]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:291: security/selinux/hooks.o] Error 1
+2631:make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: security/selinux] Error 2
+2632:make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: security] Error 2
+2633:make[3]: *** Waiting for unfinished jobs....
+2643:../ack-6.18/fs/proc/task_mmu.c:533:17: error: use of undeclared identifier '__VM_NO_COMPAT'
+2646:../ack-6.18/fs/proc/task_mmu.c:537:5: error: call to undeclared function '__fold_filemap_fixup_entry'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+2649:../ack-6.18/fs/proc/task_mmu.c:1616:9: error: use of undeclared label 'bypass_orig_flow'
+2654:make[5]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:291: fs/proc/task_mmu.o] Error 1
+2655:make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: fs/proc] Error 2
+2656:make[4]: *** Waiting for unfinished jobs....
+2660:make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: fs] Error 2
+2937:make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+2938:make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+2940:make: *** [Makefile:266: __sub-make] Error 2
+
+## tail 80 lines
+  CC      kernel/kthread.o
+  CC      kernel/sys_ni.o
+  CC      mm/page_isolation.o
+  CC      mm/zsmalloc.o
+  AR      kernel/bpf/built-in.a
+  CC      kernel/nsproxy.o
+  CC      kernel/nstree.o
+  CC      kernel/nscommon.o
+  CC      mm/early_ioremap.o
+  CC      mm/cma.o
+  CC      kernel/notifier.o
+  CC      mm/gcma.o
+  CC      mm/gcma_sysfs.o
+  CC      kernel/ksysfs.o
+  CC      kernel/cred.o
+  CC      mm/balloon_compaction.o
+  CC      kernel/reboot.o
+  CC      mm/page_ext.o
+  CC      mm/cma_debug.o
+  CC      kernel/async.o
+  CC      kernel/range.o
+  CC      mm/secretmem.o
+  CC      kernel/smpboot.o
+  CC      mm/cma_sysfs.o
+  CC      kernel/ucount.o
+  CC      mm/userfaultfd.o
+  CC      kernel/regset.o
+  CC      mm/usercopy.o
+  CC      kernel/ksyms_common.o
+  CC      kernel/groups.o
+  CC      mm/hmm.o
+  CC      mm/memfd.o
+  CC      kernel/vhost_task.o
+  CC      mm/page_reporting.o
+  CC      kernel/kcmp.o
+  CC      mm/ioremap.o
+  CC      kernel/freezer.o
+  CC      mm/execmem.o
+  CC      kernel/profile.o
+  CC      kernel/stacktrace.o
+  AR      mm/built-in.a
+  CC      kernel/smp.o
+  CC      kernel/uid16.o
+  CC      kernel/module_signature.o
+  CC      kernel/kallsyms.o
+  CC      kernel/compat.o
+  CC      kernel/utsname.o
+  UPD     kernel/config_data
+  CC      kernel/stop_machine.o
+  CC      kernel/audit.o
+  CC      kernel/auditfilter.o
+  CC      kernel/auditsc.o
+  CC      kernel/audit_watch.o
+  CC      kernel/audit_fsnotify.o
+  CC      kernel/audit_tree.o
+  CC      kernel/kprobes.o
+  CC      kernel/hung_task.o
+  CC      kernel/watchdog.o
+  CC      kernel/watchdog_buddy.o
+  CC      kernel/seccomp.o
+  CC      kernel/utsname_sysctl.o
+  CC      kernel/delayacct.o
+  CC      kernel/taskstats.o
+  CC      kernel/tsacct.o
+  CC      kernel/tracepoint.o
+  CC      kernel/irq_work.o
+  CC      kernel/cpu_pm.o
+  CC      kernel/scs.o
+  CC      kernel/cfi.o
+  CC      kernel/jump_label.o
+  CC      kernel/context_tracking.o
+  CC      kernel/iomem.o
+  GZIP    kernel/config_data.gz
+  CC      kernel/configs.o
+  AR      kernel/built-in.a
+make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
