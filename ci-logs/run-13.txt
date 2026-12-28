@@ -1,0 +1,93 @@
+# run 13 sha b3e4c7ccd5e2ee42d0cec6cecda4f0af1e04a7b6 2026-12-28T14:11:54Z
+
+## matches
+2630:../ack-6.18/fs/proc/task_mmu.c:2463:9: error: use of undeclared label 'bypass_orig_flow'
+2634:make[5]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:291: fs/proc/task_mmu.o] Error 1
+2635:make[4]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: fs/proc] Error 2
+2636:make[3]: *** [/home/runner/work/_temp/ack-6.18/scripts/Makefile.build:552: fs] Error 2
+2637:make[3]: *** Waiting for unfinished jobs....
+2984:make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+2985:make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+2987:make: *** [Makefile:266: __sub-make] Error 2
+
+## tail 80 lines
+  CC      kernel/ptrace.o
+  CC      mm/secretmem.o
+  CC      mm/cma_sysfs.o
+  CC      mm/userfaultfd.o
+  CC      kernel/user.o
+  CC      mm/usercopy.o
+  CC      kernel/signal.o
+  CC      mm/hmm.o
+  CC      mm/memfd.o
+  CC      kernel/sys.o
+  CC      kernel/umh.o
+  CC      mm/page_reporting.o
+  CC      kernel/workqueue.o
+  CC      mm/ioremap.o
+  CC      mm/execmem.o
+  CC      kernel/pid.o
+  CC      kernel/task_work.o
+  CC      kernel/extable.o
+  CC      kernel/params.o
+  AR      mm/built-in.a
+  CC      kernel/kthread.o
+  CC      kernel/sys_ni.o
+  CC      kernel/nsproxy.o
+  CC      kernel/nstree.o
+  CC      kernel/nscommon.o
+  CC      kernel/notifier.o
+  CC      kernel/ksysfs.o
+  CC      kernel/cred.o
+  CC      kernel/reboot.o
+  CC      kernel/async.o
+  CC      kernel/range.o
+  CC      kernel/smpboot.o
+  CC      kernel/ucount.o
+  CC      kernel/regset.o
+  CC      kernel/ksyms_common.o
+  CC      kernel/groups.o
+  CC      kernel/vhost_task.o
+  CC      kernel/kcmp.o
+  CC      kernel/freezer.o
+  CC      kernel/profile.o
+  CC      kernel/stacktrace.o
+  CC      kernel/smp.o
+  CC      kernel/uid16.o
+  CC      kernel/module_signature.o
+  CC      kernel/kallsyms.o
+  CC      kernel/compat.o
+  CC      kernel/utsname.o
+  UPD     kernel/config_data
+  CC      kernel/stop_machine.o
+  CC      kernel/audit.o
+  CC      kernel/auditfilter.o
+  CC      kernel/auditsc.o
+  CC      kernel/audit_watch.o
+  CC      kernel/audit_fsnotify.o
+  CC      kernel/audit_tree.o
+  CC      kernel/kprobes.o
+  CC      kernel/hung_task.o
+  CC      kernel/watchdog.o
+  CC      kernel/watchdog_buddy.o
+  CC      kernel/seccomp.o
+  CC      kernel/utsname_sysctl.o
+  CC      kernel/delayacct.o
+  CC      kernel/taskstats.o
+  CC      kernel/tsacct.o
+  CC      kernel/tracepoint.o
+  CC      kernel/irq_work.o
+  CC      kernel/cpu_pm.o
+  CC      kernel/scs.o
+  CC      kernel/cfi.o
+  CC      kernel/jump_label.o
+  CC      kernel/context_tracking.o
+  CC      kernel/iomem.o
+  GZIP    kernel/config_data.gz
+  CC      kernel/configs.o
+  AR      kernel/built-in.a
+make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'

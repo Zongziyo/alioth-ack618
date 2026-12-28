@@ -1,0 +1,226 @@
+# build log for run 13 sha b3e4c7ccd5e2ee42d0cec6cecda4f0af1e04a7b6
+## markers
+1:=== Kernel release target: 6.18.68-Ikun-KirinNova | Build timestamp: Mon Dec 28 22:09:58 CST 2026 ===
+2:=== Using system Clang: Ubuntu clang version 18.1.3 (1ubuntu1) ===
+4:=== Installing QSEECOM + shmbridge + /dev/ion shim ===
+5:=== Installing QSEECOM headers ===
+6:=== Exporting qcom_scm_qseecom_call from qcom_scm.c ===
+7:=== Installing QSEECOM + shmbridge + ion_compat sources ===
+9:=== QSEECOM install complete ===
+10:=== Adapting psyche SM8250-AC display/SDE/DSI/PHY/clocks/ICE/UFS/ext-kgsl for alioth ===
+30:=== Patching SM8250 GPI / MSM VMA / SimpleDRM / UBWC ===
+37:=== Installing Redmi K40 (alioth) Panel (AMS667XX01), Touch (FT8756 SPI), and shared SM8250 drivers ===
+43:=== Applying alioth Tertiary TDM audio patches (if applicable) ===
+45:=== Installing Q6Voice DT binding header (using psyche built-in SND_SOC_QDSP6_VOICE) ===
+48:=== Installing alioth Android DTS (/soc + ICE + QSEECOM + REFGEN + ext-kgsl GPU + DRM + Touch + TDM Audio) ===
+49:=== Installing embedded alioth DTB loader into arch/arm64/kernel/setup.c ===
+51:=== Applying SM8250 qcom-pon crash-to-bootloader failsafe ===
+53:=== Integrating BakaSU (KernelSU downstream, pinned 3048ad8f707e6b72bb9f49da910a1a8e703f085a) ===
+87:=== Staging built-in Adreno 650 & regulatory.db firmware into /home/runner/work/_temp/ack-6.18/firmware ===
+88:=== Configuring ACK 6.18 (gki_defconfig + alioth-ack618.fragment) ===
+527:=== Verifying key configs are built-in (=y) ===
+528:=== Building DTB (with -@ for __symbols__ so ABL dtbo applies if flashed to vendor_boot) ===
+1105:=== Hardening both DTBs (9 shadow symbols + 3x msm-id + /memory + remove PSCI domain-idle-states) ===
+1106:=== [1/3] Building Full E4 DRM+SDE Image + modules (embedded hardened full DTB) ===
+
+## tail 200
+  CC      mm/swap_state.o
+  CC      security/landlock/audit.o
+  CC      kernel/trace/trace_events_filter.o
+  CC      kernel/bpf/token.o
+  CC      kernel/bpf/liveness.o
+  CC      kernel/bpf/bpf_iter.o
+  CC      kernel/bpf/map_iter.o
+  CC      kernel/bpf/task_iter.o
+  CC      kernel/bpf/prog_iter.o
+  CC      kernel/bpf/link_iter.o
+  CC      kernel/bpf/hashtab.o
+  CC      kernel/bpf/arraymap.o
+  CC      kernel/bpf/percpu_freelist.o
+  CC      kernel/bpf/bpf_lru_list.o
+  CC      mm/swapfile.o
+  CC      kernel/bpf/lpm_trie.o
+  CC      kernel/bpf/map_in_map.o
+  CC      kernel/trace/trace_events_trigger.o
+  CC      security/landlock/domain.o
+  CC      kernel/bpf/bloom_filter.o
+  CC      kernel/bpf/local_storage.o
+  CC      kernel/bpf/queue_stack_maps.o
+  CC      kernel/bpf/ringbuf.o
+  CC      kernel/bpf/bpf_local_storage.o
+  CC      kernel/bpf/bpf_task_storage.o
+  CC      kernel/bpf/bpf_inode_storage.o
+  CC      kernel/bpf/disasm.o
+  CC      kernel/bpf/mprog.o
+  CC      kernel/bpf/trampoline.o
+  CC      kernel/bpf/btf.o
+  CC      kernel/trace/trace_eprobe.o
+  CC      kernel/trace/trace_events_synth.o
+  CC      mm/dmapool.o
+  AR      security/landlock/built-in.a
+  CC      security/integrity/iint.o
+  CC      kernel/bpf/memalloc.o
+  CC      kernel/bpf/rqspinlock.o
+  CC      mm/sparse.o
+  CC      kernel/trace/trace_events_hist.o
+  CC      kernel/trace/bpf_trace.o
+  CC      security/integrity/integrity_audit.o
+  CC      kernel/bpf/stream.o
+  CC      kernel/bpf/arena.o
+  CC      kernel/bpf/range_tree.o
+  AR      security/integrity/built-in.a
+  CC      mm/sparse-vmemmap.o
+  CC      security/commoncap.o
+  CC      kernel/bpf/dispatcher.o
+  CC      mm/mmu_notifier.o
+  CC      kernel/bpf/devmap.o
+  CC      kernel/bpf/cpumap.o
+  CC      kernel/bpf/offload.o
+  CC      kernel/trace/trace_kprobe.o
+  CC      security/lsm_syscalls.o
+  CC      mm/migrate.o
+  CC      kernel/bpf/net_namespace.o
+  CC      kernel/bpf/tcx.o
+  CC      kernel/bpf/stackmap.o
+  CC      kernel/bpf/cgroup_iter.o
+  CC      kernel/trace/error_report-traces.o
+  CC      kernel/bpf/bpf_cgrp_storage.o
+  CC      kernel/bpf/cgroup.o
+  CC      security/min_addr.o
+  CC      mm/huge_memory.o
+  CC      kernel/trace/power-traces.o
+  CC      security/security.o
+  CC      kernel/bpf/reuseport_array.o
+  CC      kernel/bpf/bpf_struct_ops.o
+  CC      mm/khugepaged.o
+  CC      mm/page_counter.o
+  CC      mm/memcontrol-v1.o
+  CC      mm/memcontrol.o
+  CC      kernel/trace/rpm-traces.o
+  CC      kernel/bpf/cpumask.o
+  CC      kernel/bpf/bpf_lsm.o
+  CC      kernel/bpf/crypto.o
+  CC      kernel/trace/trace_dynevent.o
+  CC      mm/vmpressure.o
+  CC      mm/swap_cgroup.o
+  CC      mm/page_owner.o
+  CC      kernel/bpf/relo_core.o
+  CC      kernel/bpf/btf_iter.o
+  CC      kernel/bpf/btf_relocate.o
+  CC      kernel/bpf/kmem_cache_iter.o
+  CC      kernel/bpf/dmabuf_iter.o
+  CC      kernel/bpf/bpf_fuse.o
+  CC      security/inode.o
+  CC      kernel/trace/trace_probe.o
+  CC      kernel/trace/trace_uprobe.o
+  AR      kernel/trace/built-in.a
+  CC      mm/cleancache.o
+  CC      security/lsm_audit.o
+  AR      kernel/bpf/built-in.a
+  CC      kernel/events/core.o
+  CC      mm/page_pinner.o
+  CC      kernel/events/ring_buffer.o
+  CC      security/device_cgroup.o
+  CC      mm/page_isolation.o
+  CC      mm/zsmalloc.o
+  CC      kernel/events/callchain.o
+  CC      mm/early_ioremap.o
+  CC      kernel/events/hw_breakpoint.o
+  CC      kernel/fork.o
+  CC      mm/cma.o
+  CC      kernel/events/uprobes.o
+  CC      kernel/exec_domain.o
+  CC      kernel/panic.o
+  AR      security/built-in.a
+  CC      mm/gcma.o
+  CC      kernel/cpu.o
+  AR      kernel/events/built-in.a
+  CC      kernel/exit.o
+  CC      mm/gcma_sysfs.o
+  CC      kernel/softirq.o
+  CC      mm/balloon_compaction.o
+  CC      kernel/resource.o
+  CC      kernel/sysctl.o
+  CC      mm/page_ext.o
+  CC      kernel/capability.o
+  CC      mm/cma_debug.o
+  CC      kernel/ptrace.o
+  CC      mm/secretmem.o
+  CC      mm/cma_sysfs.o
+  CC      mm/userfaultfd.o
+  CC      kernel/user.o
+  CC      mm/usercopy.o
+  CC      kernel/signal.o
+  CC      mm/hmm.o
+  CC      mm/memfd.o
+  CC      kernel/sys.o
+  CC      kernel/umh.o
+  CC      mm/page_reporting.o
+  CC      kernel/workqueue.o
+  CC      mm/ioremap.o
+  CC      mm/execmem.o
+  CC      kernel/pid.o
+  CC      kernel/task_work.o
+  CC      kernel/extable.o
+  CC      kernel/params.o
+  AR      mm/built-in.a
+  CC      kernel/kthread.o
+  CC      kernel/sys_ni.o
+  CC      kernel/nsproxy.o
+  CC      kernel/nstree.o
+  CC      kernel/nscommon.o
+  CC      kernel/notifier.o
+  CC      kernel/ksysfs.o
+  CC      kernel/cred.o
+  CC      kernel/reboot.o
+  CC      kernel/async.o
+  CC      kernel/range.o
+  CC      kernel/smpboot.o
+  CC      kernel/ucount.o
+  CC      kernel/regset.o
+  CC      kernel/ksyms_common.o
+  CC      kernel/groups.o
+  CC      kernel/vhost_task.o
+  CC      kernel/kcmp.o
+  CC      kernel/freezer.o
+  CC      kernel/profile.o
+  CC      kernel/stacktrace.o
+  CC      kernel/smp.o
+  CC      kernel/uid16.o
+  CC      kernel/module_signature.o
+  CC      kernel/kallsyms.o
+  CC      kernel/compat.o
+  CC      kernel/utsname.o
+  UPD     kernel/config_data
+  CC      kernel/stop_machine.o
+  CC      kernel/audit.o
+  CC      kernel/auditfilter.o
+  CC      kernel/auditsc.o
+  CC      kernel/audit_watch.o
+  CC      kernel/audit_fsnotify.o
+  CC      kernel/audit_tree.o
+  CC      kernel/kprobes.o
+  CC      kernel/hung_task.o
+  CC      kernel/watchdog.o
+  CC      kernel/watchdog_buddy.o
+  CC      kernel/seccomp.o
+  CC      kernel/utsname_sysctl.o
+  CC      kernel/delayacct.o
+  CC      kernel/taskstats.o
+  CC      kernel/tsacct.o
+  CC      kernel/tracepoint.o
+  CC      kernel/irq_work.o
+  CC      kernel/cpu_pm.o
+  CC      kernel/scs.o
+  CC      kernel/cfi.o
+  CC      kernel/jump_label.o
+  CC      kernel/context_tracking.o
+  CC      kernel/iomem.o
+  GZIP    kernel/config_data.gz
+  CC      kernel/configs.o
+  AR      kernel/built-in.a
+make[2]: *** [/home/runner/work/_temp/ack-6.18/Makefile:2080: .] Error 2
+make[1]: *** [/home/runner/work/_temp/ack-6.18/Makefile:266: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: *** [Makefile:266: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
