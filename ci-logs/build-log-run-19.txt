@@ -1,0 +1,235 @@
+# build log for run 19 sha b4aa70963e2d9c570b1123ffe5b7451a694ed90e
+## markers
+1:=== Kernel release target: 6.18.68-Ikun-KirinNova | Build timestamp: Wed Dec 30 02:50:33 CST 2026 ===
+2:=== Using system Clang: Ubuntu clang version 18.1.3 (1ubuntu1) ===
+4:=== Installing QSEECOM + shmbridge + /dev/ion shim ===
+5:=== Installing QSEECOM headers ===
+6:=== Exporting qcom_scm_qseecom_call from qcom_scm.c ===
+7:=== Installing QSEECOM + shmbridge + ion_compat sources ===
+9:=== QSEECOM install complete ===
+10:=== Adapting psyche SM8250-AC display/SDE/DSI/PHY/clocks/ICE/UFS/ext-kgsl for alioth ===
+30:=== Patching SM8250 GPI / MSM VMA / SimpleDRM / UBWC ===
+37:=== Installing Redmi K40 (alioth) Panel (AMS667XX01), Touch (FT8756 SPI), and shared SM8250 drivers ===
+43:=== Applying alioth Tertiary TDM audio patches (if applicable) ===
+45:=== Installing Q6Voice DT binding header (using psyche built-in SND_SOC_QDSP6_VOICE) ===
+48:=== Installing alioth Android DTS (/soc + ICE + QSEECOM + REFGEN + ext-kgsl GPU + DRM + Touch + TDM Audio) ===
+49:=== Installing embedded alioth DTB loader into arch/arm64/kernel/setup.c ===
+51:=== Applying SM8250 qcom-pon crash-to-bootloader failsafe ===
+53:=== Integrating BakaSU (KernelSU downstream, pinned 3048ad8f707e6b72bb9f49da910a1a8e703f085a) ===
+87:=== Staging built-in Adreno 650 & regulatory.db firmware into /home/runner/work/_temp/ack-6.18/firmware ===
+88:=== Patching MHI SDX55M (SAHARA/SFR/offload) ===
+91:WARN: patch-mhi-sdx55 skipped
+92:=== Configuring ACK 6.18 (gki_defconfig + alioth-ack618.fragment) ===
+523:=== Verifying key configs are built-in (=y) ===
+524:=== Building DTB (with -@ for __symbols__ so ABL dtbo applies if flashed to vendor_boot) ===
+1101:=== Hardening both DTBs (9 shadow symbols + 3x msm-id + /memory + remove PSCI domain-idle-states) ===
+1102:=== [1/3] Building Full E4 DRM+SDE Image + modules (embedded hardened full DTB) ===
+7223:WARNING: modpost: EXPORT symbol "cpufreq_frequency_table_verify" [vmlinux] version generation failed, symbol will not be versioned.
+7225:WARNING: modpost: EXPORT symbol "inet_rcv_saddr_equal" [vmlinux] version generation failed, symbol will not be versioned.
+7227:WARNING: modpost: EXPORT symbol "inet_sk_get_local_port_range" [vmlinux] version generation failed, symbol will not be versioned.
+7229:WARNING: modpost: EXPORT symbol "inet_csk_get_port" [vmlinux] version generation failed, symbol will not be versioned.
+7426:  OBJCOPY arch/arm64/boot/Image
+7427:  GZIP    arch/arm64/boot/Image.gz
+7430:ERROR: kernel release is '6.18.68-android16-6-g0b0d7ea3ab9c-android16-6-g0b0d7ea3ab9c', expected '6.18.68-android16-6-g0b0d7ea3ab9c'
+
+## tail 200
+  CC      .vmlinux.export.o
+  CC [M]  arch/arm64/geniezone/gzvm.mod.o
+  CC [M]  .module-common.o
+  CC [M]  kernel/time/time_test.mod.o
+  CC [M]  fs/ext4/ext4-inode-test.mod.o
+  CC [M]  fs/fat/fat_test.mod.o
+  CC [M]  fs/netfs/netfs.mod.o
+  CC [M]  lib/kunit/kunit.mod.o
+  CC [M]  lib/kunit/kunit-test.mod.o
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  CC [M]  lib/kunit/platform-test.mod.o
+  CC [M]  lib/kunit/kunit-example-test.mod.o
+  CC [M]  lib/crc/crc-ccitt.mod.o
+  CC [M]  drivers/clk/clk-test.mod.o
+  CC [M]  drivers/clk/clk-gate_test.mod.o
+  CC [M]  drivers/clk/clk_kunit_helpers.mod.o
+  CC [M]  drivers/char/hw_random/cctrng.mod.o
+  CC [M]  drivers/char/virtio_console.mod.o
+  CC [M]  drivers/base/regmap/regmap-kunit.mod.o
+  CC [M]  drivers/base/regmap/regmap-ram.mod.o
+  CC [M]  drivers/base/regmap/regmap-raw-ram.mod.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  CC [M]  drivers/block/virtio_blk.mod.o
+  CC [M]  drivers/misc/open-dice.mod.o
+  CC [M]  drivers/misc/vcpu_stall_detector.mod.o
+  CC [M]  drivers/net/macsec.mod.o
+  CC [M]  drivers/net/mii.mod.o
+  CC [M]  drivers/net/can/dev/can-dev.mod.o
+  CC [M]  drivers/net/can/vcan.mod.o
+  NM      .tmp_vmlinux1.syms
+  CC [M]  drivers/net/can/slcan/slcan.mod.o
+  CC [M]  drivers/net/ppp/ppp_generic.mod.o
+  CC [M]  drivers/net/ppp/bsd_comp.mod.o
+  CC [M]  drivers/net/ppp/ppp_deflate.mod.o
+  CC [M]  drivers/net/ppp/ppp_mppe.mod.o
+  CC [M]  drivers/net/ppp/pppox.mod.o
+  CC [M]  drivers/net/ppp/pptp.mod.o
+  CC [M]  drivers/net/slip/slhc.mod.o
+  CC [M]  drivers/net/usb/rtl8150.mod.o
+  CC [M]  drivers/net/usb/r8152.mod.o
+  CC [M]  drivers/net/usb/asix.mod.o
+  CC [M]  drivers/net/usb/ax88179_178a.mod.o
+  CC [M]  drivers/net/usb/cdc_ether.mod.o
+  CC [M]  drivers/net/usb/cdc_eem.mod.o
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  CC [M]  drivers/net/usb/usbnet.mod.o
+  CC [M]  drivers/net/usb/cdc_ncm.mod.o
+  CC [M]  drivers/net/usb/aqc111.mod.o
+  CC [M]  drivers/net/usb/r8153_ecm.mod.o
+  CC [M]  drivers/usb/mon/usbmon.mod.o
+  CC [M]  drivers/usb/class/cdc-acm.mod.o
+  CC [M]  drivers/usb/serial/usbserial.mod.o
+  CC [M]  drivers/usb/serial/ftdi_sio.mod.o
+  CC [M]  drivers/input/tests/input_test.mod.o
+  CC [M]  drivers/rtc/test_rtc_lib.mod.o
+  AS      .tmp_vmlinux1.kallsyms.o
+  CC [M]  drivers/ptp/ptp.mod.o
+  CC [M]  drivers/bluetooth/btsdio.mod.o
+  CC [M]  drivers/hid/hid-uclogic-test.mod.o
+  CC [M]  drivers/of/of_kunit_helpers.mod.o
+  CC [M]  drivers/iio/test/iio-test-format.mod.o
+  CC [M]  drivers/perf/dwc_pcie_pmu.mod.o
+  CC [M]  drivers/android/tests/binder_alloc_kunit.mod.o
+  CC [M]  drivers/pps/pps_core.mod.o
+  CC [M]  drivers/thunderbolt/thunderbolt.mod.o
+  CC [M]  drivers/gnss/gnss.mod.o
+  CC [M]  sound/soc/soc-topology-test.mod.o
+  CC [M]  sound/soc/soc-utils-test.mod.o
+  CC [M]  net/core/dev_addr_lists_test.mod.o
+  CC [M]  net/8021q/8021q.mod.o
+  CC [M]  net/vmw_vsock/vmw_vsock_virtio_transport.mod.o
+  CC [M]  net/can/can.mod.o
+  CC [M]  net/can/can-raw.mod.o
+  CC [M]  net/can/can-bcm.mod.o
+  CC [M]  net/can/can-gw.mod.o
+  CC [M]  net/l2tp/l2tp_core.mod.o
+  CC [M]  net/l2tp/l2tp_ppp.mod.o
+  CC [M]  net/tipc/tipc.mod.o
+  CC [M]  net/tipc/tipc_diag.mod.o
+  CC [M]  net/9p/9pnet.mod.o
+  LD      .tmp_vmlinux2
+  CC [M]  net/9p/9pnet_fd.mod.o
+  CC [M]  net/6lowpan/6lowpan.mod.o
+  CC [M]  net/6lowpan/nhc_dest.mod.o
+  CC [M]  net/6lowpan/nhc_fragment.mod.o
+  CC [M]  net/6lowpan/nhc_hop.mod.o
+  CC [M]  net/6lowpan/nhc_ipv6.mod.o
+  CC [M]  net/6lowpan/nhc_mobility.mod.o
+  CC [M]  net/6lowpan/nhc_routing.mod.o
+  NM      .tmp_vmlinux2.syms
+  CC [M]  net/6lowpan/nhc_udp.mod.o
+  CC [M]  net/ieee802154/6lowpan/ieee802154_6lowpan.mod.o
+  CC [M]  net/ieee802154/ieee802154.mod.o
+  CC [M]  net/ieee802154/ieee802154_socket.mod.o
+  CC [M]  net/mac802154/mac802154.mod.o
+  CC [M]  net/nfc/nfc.mod.o
+  LD [M]  arch/arm64/geniezone/gzvm.ko
+  LD [M]  kernel/time/time_test.ko
+  LD [M]  fs/ext4/ext4-inode-test.ko
+  LD [M]  fs/fat/fat_test.ko
+  LD [M]  fs/netfs/netfs.ko
+  LD [M]  lib/kunit/kunit.ko
+  LD [M]  lib/kunit/kunit-test.ko
+  LD [M]  lib/kunit/platform-test.ko
+  LD [M]  lib/kunit/kunit-example-test.ko
+  LD [M]  lib/crc/crc-ccitt.ko
+  LD [M]  drivers/clk/clk-test.ko
+  LD [M]  drivers/clk/clk-gate_test.ko
+  LD [M]  drivers/clk/clk_kunit_helpers.ko
+  LD [M]  drivers/char/hw_random/cctrng.ko
+  LD [M]  drivers/char/virtio_console.ko
+  LD [M]  drivers/base/regmap/regmap-kunit.ko
+  LD [M]  drivers/base/regmap/regmap-ram.ko
+  LD [M]  drivers/base/regmap/regmap-raw-ram.ko
+  LD [M]  drivers/block/virtio_blk.ko
+  LD [M]  drivers/misc/open-dice.ko
+  LD [M]  drivers/misc/vcpu_stall_detector.ko
+  LD [M]  drivers/net/macsec.ko
+  LD [M]  drivers/net/mii.ko
+  LD [M]  drivers/net/can/dev/can-dev.ko
+  LD [M]  drivers/net/can/vcan.ko
+  LD [M]  drivers/net/can/slcan/slcan.ko
+  LD [M]  drivers/net/ppp/ppp_generic.ko
+  LD [M]  drivers/net/ppp/bsd_comp.ko
+  LD [M]  drivers/net/ppp/ppp_deflate.ko
+  LD [M]  drivers/net/ppp/ppp_mppe.ko
+  LD [M]  drivers/net/ppp/pppox.ko
+  LD [M]  drivers/net/ppp/pptp.ko
+  LD [M]  drivers/net/slip/slhc.ko
+  LD [M]  drivers/net/usb/rtl8150.ko
+  LD [M]  drivers/net/usb/r8152.ko
+  LD [M]  drivers/net/usb/asix.ko
+  LD [M]  drivers/net/usb/ax88179_178a.ko
+  LD [M]  drivers/net/usb/cdc_ether.ko
+  LD [M]  drivers/net/usb/cdc_eem.ko
+  LD [M]  drivers/net/usb/usbnet.ko
+  LD [M]  drivers/net/usb/cdc_ncm.ko
+  LD [M]  drivers/net/usb/aqc111.ko
+  LD [M]  drivers/net/usb/r8153_ecm.ko
+  LD [M]  drivers/usb/mon/usbmon.ko
+  LD [M]  drivers/usb/class/cdc-acm.ko
+  LD [M]  drivers/usb/serial/usbserial.ko
+  LD [M]  drivers/usb/serial/ftdi_sio.ko
+  LD [M]  drivers/input/tests/input_test.ko
+  LD [M]  drivers/rtc/test_rtc_lib.ko
+  LD [M]  drivers/ptp/ptp.ko
+  LD [M]  drivers/bluetooth/btsdio.ko
+  LD [M]  drivers/hid/hid-uclogic-test.ko
+  LD [M]  drivers/of/of_kunit_helpers.ko
+  LD [M]  drivers/iio/test/iio-test-format.ko
+  LD [M]  drivers/perf/dwc_pcie_pmu.ko
+  LD [M]  drivers/android/tests/binder_alloc_kunit.ko
+  LD [M]  drivers/pps/pps_core.ko
+  LD [M]  drivers/thunderbolt/thunderbolt.ko
+  LD [M]  drivers/gnss/gnss.ko
+  LD [M]  sound/soc/soc-topology-test.ko
+  LD [M]  sound/soc/soc-utils-test.ko
+  LD [M]  net/core/dev_addr_lists_test.ko
+  LD [M]  net/8021q/8021q.ko
+  LD [M]  net/vmw_vsock/vmw_vsock_virtio_transport.ko
+  LD [M]  net/can/can.ko
+  LD [M]  net/can/can-raw.ko
+  LD [M]  net/can/can-bcm.ko
+  LD [M]  net/can/can-gw.ko
+  LD [M]  net/l2tp/l2tp_core.ko
+  LD [M]  net/l2tp/l2tp_ppp.ko
+  LD [M]  net/tipc/tipc.ko
+  LD [M]  net/tipc/tipc_diag.ko
+  LD [M]  net/9p/9pnet.ko
+  LD [M]  net/9p/9pnet_fd.ko
+  LD [M]  net/6lowpan/6lowpan.ko
+  LD [M]  net/6lowpan/nhc_dest.ko
+  LD [M]  net/6lowpan/nhc_fragment.ko
+  LD [M]  net/6lowpan/nhc_hop.ko
+  LD [M]  net/6lowpan/nhc_ipv6.ko
+  LD [M]  net/6lowpan/nhc_mobility.ko
+  LD [M]  net/6lowpan/nhc_routing.ko
+  LD [M]  net/6lowpan/nhc_udp.ko
+  LD [M]  net/ieee802154/6lowpan/ieee802154_6lowpan.ko
+  LD [M]  net/ieee802154/ieee802154.ko
+  LD [M]  net/ieee802154/ieee802154_socket.ko
+  LD [M]  net/mac802154/mac802154.ko
+  LD [M]  net/nfc/nfc.ko
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+make[4]: Nothing to be done for 'vmlinux.unstripped'.
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
+ERROR: kernel release is '6.18.68-android16-6-g0b0d7ea3ab9c-android16-6-g0b0d7ea3ab9c', expected '6.18.68-android16-6-g0b0d7ea3ab9c'

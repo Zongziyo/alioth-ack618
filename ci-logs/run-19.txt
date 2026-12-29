@@ -1,0 +1,85 @@
+# run 19 sha b4aa70963e2d9c570b1123ffe5b7451a694ed90e 2026-12-29T19:12:05Z
+
+## matches
+
+## tail 80 lines
+  LD [M]  drivers/net/macsec.ko
+  LD [M]  drivers/net/mii.ko
+  LD [M]  drivers/net/can/dev/can-dev.ko
+  LD [M]  drivers/net/can/vcan.ko
+  LD [M]  drivers/net/can/slcan/slcan.ko
+  LD [M]  drivers/net/ppp/ppp_generic.ko
+  LD [M]  drivers/net/ppp/bsd_comp.ko
+  LD [M]  drivers/net/ppp/ppp_deflate.ko
+  LD [M]  drivers/net/ppp/ppp_mppe.ko
+  LD [M]  drivers/net/ppp/pppox.ko
+  LD [M]  drivers/net/ppp/pptp.ko
+  LD [M]  drivers/net/slip/slhc.ko
+  LD [M]  drivers/net/usb/rtl8150.ko
+  LD [M]  drivers/net/usb/r8152.ko
+  LD [M]  drivers/net/usb/asix.ko
+  LD [M]  drivers/net/usb/ax88179_178a.ko
+  LD [M]  drivers/net/usb/cdc_ether.ko
+  LD [M]  drivers/net/usb/cdc_eem.ko
+  LD [M]  drivers/net/usb/usbnet.ko
+  LD [M]  drivers/net/usb/cdc_ncm.ko
+  LD [M]  drivers/net/usb/aqc111.ko
+  LD [M]  drivers/net/usb/r8153_ecm.ko
+  LD [M]  drivers/usb/mon/usbmon.ko
+  LD [M]  drivers/usb/class/cdc-acm.ko
+  LD [M]  drivers/usb/serial/usbserial.ko
+  LD [M]  drivers/usb/serial/ftdi_sio.ko
+  LD [M]  drivers/input/tests/input_test.ko
+  LD [M]  drivers/rtc/test_rtc_lib.ko
+  LD [M]  drivers/ptp/ptp.ko
+  LD [M]  drivers/bluetooth/btsdio.ko
+  LD [M]  drivers/hid/hid-uclogic-test.ko
+  LD [M]  drivers/of/of_kunit_helpers.ko
+  LD [M]  drivers/iio/test/iio-test-format.ko
+  LD [M]  drivers/perf/dwc_pcie_pmu.ko
+  LD [M]  drivers/android/tests/binder_alloc_kunit.ko
+  LD [M]  drivers/pps/pps_core.ko
+  LD [M]  drivers/thunderbolt/thunderbolt.ko
+  LD [M]  drivers/gnss/gnss.ko
+  LD [M]  sound/soc/soc-topology-test.ko
+  LD [M]  sound/soc/soc-utils-test.ko
+  LD [M]  net/core/dev_addr_lists_test.ko
+  LD [M]  net/8021q/8021q.ko
+  LD [M]  net/vmw_vsock/vmw_vsock_virtio_transport.ko
+  LD [M]  net/can/can.ko
+  LD [M]  net/can/can-raw.ko
+  LD [M]  net/can/can-bcm.ko
+  LD [M]  net/can/can-gw.ko
+  LD [M]  net/l2tp/l2tp_core.ko
+  LD [M]  net/l2tp/l2tp_ppp.ko
+  LD [M]  net/tipc/tipc.ko
+  LD [M]  net/tipc/tipc_diag.ko
+  LD [M]  net/9p/9pnet.ko
+  LD [M]  net/9p/9pnet_fd.ko
+  LD [M]  net/6lowpan/6lowpan.ko
+  LD [M]  net/6lowpan/nhc_dest.ko
+  LD [M]  net/6lowpan/nhc_fragment.ko
+  LD [M]  net/6lowpan/nhc_hop.ko
+  LD [M]  net/6lowpan/nhc_ipv6.ko
+  LD [M]  net/6lowpan/nhc_mobility.ko
+  LD [M]  net/6lowpan/nhc_routing.ko
+  LD [M]  net/6lowpan/nhc_udp.ko
+  LD [M]  net/ieee802154/6lowpan/ieee802154_6lowpan.ko
+  LD [M]  net/ieee802154/ieee802154.ko
+  LD [M]  net/ieee802154/ieee802154_socket.ko
+  LD [M]  net/mac802154/mac802154.ko
+  LD [M]  net/nfc/nfc.ko
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+make[4]: Nothing to be done for 'vmlinux.unstripped'.
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
+ERROR: kernel release is '6.18.68-android16-6-g0b0d7ea3ab9c-android16-6-g0b0d7ea3ab9c', expected '6.18.68-android16-6-g0b0d7ea3ab9c'
