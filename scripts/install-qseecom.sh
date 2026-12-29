@@ -108,3 +108,89 @@ obj-$(CONFIG_QCOM_SCM) += qseecom.o
 EOF
 fi
 echo "=== QSEECOM install complete ==="
+
+echo "=== Installing per-UID uname()/proc-version spoof (SUSFS-equivalent) ==="
+cat << 'ALIOTH_HDR' > "$SRC/include/linux/alioth_uts_spoof.h"
+/* SPDX-License-Identifier: GPL-2.0 */
+#ifndef _LINUX_ALIOTH_UTS_SPOOF_H
+#define _LINUX_ALIOTH_UTS_SPOOF_H
+#include <asm/current.h>
+#include <linux/cred.h>
+#include <linux/string.h>
+#include <linux/types.h>
+#include <linux/utsname.h>
+#define ALIOTH_SPOOF_UID_MIN 10000
+#define ALIOTH_SPOOF_RELEASE "4.19.157-perf"
+#define ALIOTH_SPOOF_VERSION "#1 SMP PREEMPT Mon Nov 4 12:00:00 UTC 2024"
+static inline bool alioth_uts_spoof_wanted(void)
+{
+	return current_uid().val >= ALIOTH_SPOOF_UID_MIN;
+}
+static inline void alioth_uts_spoof(struct new_utsname *u)
+{
+	strscpy(u->release, ALIOTH_SPOOF_RELEASE, sizeof(u->release));
+	strscpy(u->version, ALIOTH_SPOOF_VERSION, sizeof(u->version));
+}
+#endif
+ALIOTH_HDR
+
+cat << 'ALIOTH_VER' > "$SRC/fs/proc/version.c"
+// SPDX-License-Identifier: GPL-2.0
+#include <linux/alioth_uts_spoof.h>
+#include <linux/fs.h>
+#include <linux/init.h>
+#include <linux/kernel.h>
+#include <linux/proc_fs.h>
+#include <linux/seq_file.h>
+#include <linux/utsname.h>
+#include "internal.h"
+
+static int version_proc_show(struct seq_file *m, void *v)
+{
+	const struct new_utsname *u = utsname();
+
+	if (alioth_uts_spoof_wanted()) {
+		seq_printf(m, "Linux version %s (builder@buildhost) (gcc version 4.9.x 20150123 (prerelease) (GCC) ) %s\n",
+			   ALIOTH_SPOOF_RELEASE, ALIOTH_SPOOF_VERSION);
+		return 0;
+	}
+	seq_printf(m, linux_proc_banner, u->sysname, u->release, u->version);
+	return 0;
+}
+
+static int __init proc_version_init(void)
+{
+	struct proc_dir_entry *pde;
+
+	pde = proc_create_single("version", 0, NULL, version_proc_show);
+	pde_make_permanent(pde);
+	return 0;
+}
+fs_initcall(proc_version_init);
+ALIOTH_VER
+
+python3 - "$SRC/kernel/sys.c" << 'ALIOTH_SYS'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+s = p.read_text(encoding="utf-8")
+OLD = "\tdown_read(&uts_sem);\n\tmemcpy(&tmp, utsname(), sizeof(tmp));\n\tup_read(&uts_sem);\n\tif (copy_to_user(name, &tmp, sizeof(tmp)))\n"
+NEW = "\tdown_read(&uts_sem);\n\tmemcpy(&tmp, utsname(), sizeof(tmp));\n\tup_read(&uts_sem);\n\tif (alioth_uts_spoof_wanted())\n\t\talioth_uts_spoof(&tmp);\n\tif (copy_to_user(name, &tmp, sizeof(tmp)))\n"
+if "alioth_uts_spoof.h" not in s:
+    for anchor in ("#include <linux/syscalls.h>\n", "#include <linux/sys.h>\n"):
+        if anchor in s:
+            s = s.replace(anchor, anchor + "#include <linux/alioth_uts_spoof.h>\n", 1)
+            break
+    else:
+        sys.exit("ERROR: no include anchor in kernel/sys.c")
+if "alioth_uts_spoof_wanted" not in s:
+    i = s.find("SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)")
+    if i < 0:
+        sys.exit("ERROR: newuname not found in kernel/sys.c")
+    head, tail = s[:i], s[i:]
+    if OLD not in tail:
+        sys.exit("ERROR: newuname body unexpected in kernel/sys.c")
+    s = head + tail.replace(OLD, NEW, 1)
+p.write_text(s, encoding="utf-8", newline="\n")
+print("patched uname() for per-uid spoof")
+ALIOTH_SYS
