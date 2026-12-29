@@ -107,16 +107,13 @@ jobs:
           SRC: ${{ runner.temp }}/ack-6.18
         run: python3 scripts/susfs-618-adapt.py
 
-      - name: Force official-style version string (no Ikun tag) + wire MHI SDX55M patch
+      - name: Force official-style version string (no Ikun tag)
         run: |
           sed -i 's/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION="-android16-6-g0b0d7ea3ab9c"/' alioth-ack618.fragment
           sed -i 's|^EXPECTED_KERNEL_RELEASE=.*|EXPECTED_KERNEL_RELEASE="6.18.68-android16-6-g0b0d7ea3ab9c"|' scripts/build-ci.sh
-          sed -i 's|^export LOCALVERSION="".*|export LOCALVERSION="-android16-6-g0b0d7ea3ab9c"|' scripts/build-ci.sh
-          if ! grep -q 'patch-mhi-sdx55.py' scripts/build-ci.sh; then
-            sed -i '/=== Configuring ACK 6.18/i echo "=== Patching MHI SDX55M (SAHARA/SFR/offload) ==="\npython3 "$REPO_ROOT/scripts/patch-mhi-sdx55.py" "$SRC" || echo "WARN: patch-mhi-sdx55 skipped"' scripts/build-ci.sh
-          fi
+          sed -i 's|^export LOCALVERSION=.*|export LOCALVERSION=""|' scripts/build-ci.sh
           echo '--- fragment ---'; grep -n 'LOCALVERSION' alioth-ack618.fragment
-          echo '--- build-ci ---'; grep -n 'LOCALVERSION\|EXPECTED_KERNEL_RELEASE\|patch-mhi-sdx55' scripts/build-ci.sh
+          echo '--- build-ci ---'; grep -n 'LOCALVERSION\|EXPECTED_KERNEL_RELEASE' scripts/build-ci.sh
 
       - name: Build ACK 6.18 Image (full + console embedded DTB), msm_kgsl.ko, and alioth DTBs
         env:
