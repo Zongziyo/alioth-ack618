@@ -62,8 +62,9 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ccache
-          key: ccache-alioth-psyche-kgsl-${{ hashFiles('alioth-ack618.fragment') }}
+          key: ccache-alioth-psyche-kgsl-plain-${{ hashFiles('alioth-ack618.fragment') }}
           restore-keys: |
+            ccache-alioth-psyche-kgsl-plain-
             ccache-alioth-psyche-kgsl-
 
       - name: Cache SM8250-AC ACK 6.18 (psyche + ext-kgsl + SDE) source tree
@@ -91,23 +92,39 @@ jobs:
           git -C "$RUNNER_TEMP/ack-6.18" reset --hard HEAD
           git -C "$RUNNER_TEMP/ack-6.18" clean -fd
 
+      # SUSFS integration is disabled in this variant: it produced a kernel that
+      # never enumerated USB (kallsyms rewrite is the prime suspect). Keep the
+      # scripts in the repo; flip these two `if: false` back to run them again.
       - name: Integrate SUSFS (simonpunk/susfs4ksu gki-android16-6.12 + 6.18 hand-fixes)
+        if: false
         env:
           SRC: ${{ runner.temp }}/ack-6.18
         run: bash scripts/apply-susfs-6.18.sh
 
       - name: Adapt SUSFS sources to ACK 6.18 APIs (selinux cred split, task_mmu)
+        if: false
         env:
           SRC: ${{ runner.temp }}/ack-6.18
         run: python3 scripts/susfs-618-adapt.py
+
+      - name: Force official-style version string (no Ikun tag) + wire MHI SDX55M patch
+        run: |
+          sed -i 's/^CONFIG_LOCALVERSION=.*/CONFIG_LOCALVERSION="-android16-6-g0b0d7ea3ab9c"/' alioth-ack618.fragment
+          sed -i 's|^EXPECTED_KERNEL_RELEASE=.*|EXPECTED_KERNEL_RELEASE="6.18.68-android16-6-g0b0d7ea3ab9c"|' scripts/build-ci.sh
+          sed -i 's|^export LOCALVERSION="".*|export LOCALVERSION="-android16-6-g0b0d7ea3ab9c"|' scripts/build-ci.sh
+          if ! grep -q 'patch-mhi-sdx55.py' scripts/build-ci.sh; then
+            sed -i '/=== Configuring ACK 6.18/i echo "=== Patching MHI SDX55M (SAHARA/SFR/offload) ==="\npython3 "$REPO_ROOT/scripts/patch-mhi-sdx55.py" "$SRC" || echo "WARN: patch-mhi-sdx55 skipped"' scripts/build-ci.sh
+          fi
+          echo '--- fragment ---'; grep -n 'LOCALVERSION' alioth-ack618.fragment
+          echo '--- build-ci ---'; grep -n 'LOCALVERSION\|EXPECTED_KERNEL_RELEASE\|patch-mhi-sdx55' scripts/build-ci.sh
 
       - name: Build ACK 6.18 Image (full + console embedded DTB), msm_kgsl.ko, and alioth DTBs
         env:
           SRC: ${{ runner.temp }}/ack-6.18
           OUT: ${{ runner.temp }}/out-alioth
           DTB_ONLY: '0'
-          KBUILD_BUILD_USER: "KirinNova"
-          KBUILD_BUILD_HOST: "alioth"
+          KBUILD_BUILD_USER: "android"
+          KBUILD_BUILD_HOST: "abfarm"
         run: |
           set -o pipefail
           bash scripts/build-ci.sh 2>&1 | tee /tmp/build.log
@@ -119,7 +136,7 @@ jobs:
           {
             echo "# build log for run ${GITHUB_RUN_NUMBER} sha ${GITHUB_SHA}"
             echo "## markers"
-            grep -nE '^=== |^Verified|^ERROR|^ccache|^[0-9]+ .+\.[ch]$|Image|msm_kgsl' /tmp/build.log | head -120 || echo "(no match)"
+            grep -nE '^=== |^Verified|^ERROR|^WARN|^ccache|^[0-9]+ .+\.[ch]$|Image|msm_kgsl' /tmp/build.log | head -160 || echo "(no match)"
             echo
             echo "## tail 200"
             tail -200 /tmp/build.log || true
