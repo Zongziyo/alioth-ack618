@@ -1,0 +1,248 @@
+# build log for run 20 sha a33472748cd534a58f3ba3860895fd07b3ae2c7e
+## markers
+1:=== Kernel release target: 6.18.68-Ikun-KirinNova | Build timestamp: Wed Dec 30 03:20:11 CST 2026 ===
+2:=== Using system Clang: Ubuntu clang version 18.1.3 (1ubuntu1) ===
+4:=== Installing QSEECOM + shmbridge + /dev/ion shim ===
+5:=== Installing QSEECOM headers ===
+6:=== Exporting qcom_scm_qseecom_call from qcom_scm.c ===
+7:=== Installing QSEECOM + shmbridge + ion_compat sources ===
+9:=== QSEECOM install complete ===
+10:=== Adapting psyche SM8250-AC display/SDE/DSI/PHY/clocks/ICE/UFS/ext-kgsl for alioth ===
+30:=== Patching SM8250 GPI / MSM VMA / SimpleDRM / UBWC ===
+37:=== Installing Redmi K40 (alioth) Panel (AMS667XX01), Touch (FT8756 SPI), and shared SM8250 drivers ===
+43:=== Applying alioth Tertiary TDM audio patches (if applicable) ===
+45:=== Installing Q6Voice DT binding header (using psyche built-in SND_SOC_QDSP6_VOICE) ===
+48:=== Installing alioth Android DTS (/soc + ICE + QSEECOM + REFGEN + ext-kgsl GPU + DRM + Touch + TDM Audio) ===
+49:=== Installing embedded alioth DTB loader into arch/arm64/kernel/setup.c ===
+51:=== Applying SM8250 qcom-pon crash-to-bootloader failsafe ===
+53:=== Integrating BakaSU (KernelSU downstream, pinned 3048ad8f707e6b72bb9f49da910a1a8e703f085a) ===
+87:=== Staging built-in Adreno 650 & regulatory.db firmware into /home/runner/work/_temp/ack-6.18/firmware ===
+88:=== Configuring ACK 6.18 (gki_defconfig + alioth-ack618.fragment) ===
+519:=== Verifying key configs are built-in (=y) ===
+520:=== Building DTB (with -@ for __symbols__ so ABL dtbo applies if flashed to vendor_boot) ===
+1097:=== Hardening both DTBs (9 shadow symbols + 3x msm-id + /memory + remove PSCI domain-idle-states) ===
+1098:=== [1/3] Building Full E4 DRM+SDE Image + modules (embedded hardened full DTB) ===
+7219:WARNING: modpost: EXPORT symbol "cpufreq_frequency_table_verify" [vmlinux] version generation failed, symbol will not be versioned.
+7221:WARNING: modpost: EXPORT symbol "inet_rcv_saddr_equal" [vmlinux] version generation failed, symbol will not be versioned.
+7223:WARNING: modpost: EXPORT symbol "inet_sk_get_local_port_range" [vmlinux] version generation failed, symbol will not be versioned.
+7225:WARNING: modpost: EXPORT symbol "inet_csk_get_port" [vmlinux] version generation failed, symbol will not be versioned.
+7422:  OBJCOPY arch/arm64/boot/Image
+7423:  GZIP    arch/arm64/boot/Image.gz
+7426:Verified kernel release: 6.18.68-android16-6-g0b0d7ea3ab9c
+7427:=== [2/3] Building out-of-tree ext-kgsl (msm_kgsl.ko) against vmlinux.symvers ===
+8342:  LD [M]  msm_kgsl.o
+8344:  CC [M]  msm_kgsl.mod.o
+8346:  LD [M]  msm_kgsl.ko
+8349:Verified msm_kgsl.ko: vermagic=6.18.68-android16-6-g0b0d7ea3ab9c SMP preempt mod_unload modversions aarch64 depends=(none)
+8350:=== [3/3] Relinking Console simpledrm+fbcon Image (embedded hardened console DTB) ===
+8423:WARNING: modpost: EXPORT symbol "cpufreq_frequency_table_verify" [vmlinux] version generation failed, symbol will not be versioned.
+8425:WARNING: modpost: EXPORT symbol "inet_rcv_saddr_equal" [vmlinux] version generation failed, symbol will not be versioned.
+8427:WARNING: modpost: EXPORT symbol "inet_sk_get_local_port_range" [vmlinux] version generation failed, symbol will not be versioned.
+8429:WARNING: modpost: EXPORT symbol "inet_csk_get_port" [vmlinux] version generation failed, symbol will not be versioned.
+8450:  OBJCOPY arch/arm64/boot/Image
+8464:-rwxr-xr-x 1 runner runner  50M Dec 29 19:43 Image-console
+8465:-rwxr-xr-x 1 runner runner  50M Dec 29 19:43 Image-full
+8466:-rw-r--r-- 1 runner runner  18M Dec 29 19:43 Image.gz
+8469:-rw-r--r-- 1 runner runner 3.3M Dec 29 19:43 msm_kgsl.ko
+
+## tail 200
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC [M]  adreno_compat.o
+In file included from adreno_snapshot.c:9:
+In file included from ./adreno.h:15:
+In file included from ./adreno_drawctxt.h:11:
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC [M]  adreno_debugfs.o
+In file included from adreno_sysfs.c:15:
+In file included from ./adreno.h:15:
+In file included from ./adreno_drawctxt.h:11:
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  CC [M]  adreno_profile.o
+In file included from adreno_compat.c:7:
+In file included from ./adreno.h:15:
+In file included from ./adreno_drawctxt.h:11:
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from adreno_debugfs.c:9:
+In file included from ./adreno.h:15:
+In file included from ./adreno_drawctxt.h:11:
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from adreno_trace.c:10:
+In file included from ./adreno.h:15:
+In file included from ./adreno_drawctxt.h:11:
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from adreno_profile.c:12:
+In file included from ./adreno.h:15:
+In file included from ./adreno_drawctxt.h:11:
+In file included from ./kgsl_device.h:15:
+In file included from ./kgsl.h:19:
+In file included from ./kgsl_pwrscale.h:10:
+./kgsl_pwrctrl.h:378:12: warning: unused function 'kgsl_regulator_disable_wait' [-Wunused-function]
+  378 | static int kgsl_regulator_disable_wait(struct regulator *reg, u32 timeout);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+  LD [M]  msm_kgsl.o
+  MODPOST Module.symvers
+  CC [M]  msm_kgsl.mod.o
+  CC [M]  .module-common.o
+  LD [M]  msm_kgsl.ko
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth/ext-kgsl'
+make: Leaving directory '/home/runner/work/_temp/out-alioth'
+Verified msm_kgsl.ko: vermagic=6.18.68-android16-6-g0b0d7ea3ab9c SMP preempt mod_unload modversions aarch64 depends=(none)
+=== [3/3] Relinking Console simpledrm+fbcon Image (embedded hardened console DTB) ===
+Embedding /home/runner/work/alioth-ack618/alioth-ack618/dist/sm8250-xiaomi-alioth-ack618-console.dtb (201870 bytes) -> /home/runner/work/_temp/ack-6.18/arch/arm64/kernel/alioth-probe-dtb.inc
+make: Entering directory '/home/runner/work/_temp/ack-6.18'
+make[1]: Entering directory '/home/runner/work/_temp/out-alioth'
+  GEN     Makefile
+  CALL    /home/runner/work/_temp/ack-6.18/scripts/checksyscalls.sh
+  CC      arch/arm64/kernel/setup.o
+  CC      security/landlock/setup.o
+  AR      security/landlock/built-in.a
+  AR      security/built-in.a
+  AR      arch/arm64/kernel/built-in.a
+  AR      arch/arm64/built-in.a
+  CC      drivers/tty/n_null.o
+  AR      drivers/tty/built-in.a
+-- BakaSU version code: 35345
+-- BakaSU version name: v1.0.0-3048ad8f
+-- Supported Managers: KernelSU Official, KOWSU, BakaSU 
+-- KERNEL_VERSION: 6.18
+-- KERNEL_TYPE: GKI 2.0
+-- BakaSU: using Tracepoint Syscall Redirect Hook
+-- BakaSU/compat: current_sid found
+-- BakaSU/compat: selinux_state found
+-- BakaSU/compat: strncpy found
+-- BakaSU/compat: kernel_read found
+-- BakaSU/compat: kernel_write found
+-- BakaSU/compat: seccomp_filter_count found
+-- BakaSU/compat: put_seccomp_filter found
+-- BakaSU/compat: security_inode_init_security_anon found
+-- BakaSU/compat: anon_inode_create_getfd found
+-- BakaSU/compat: file_inode() found
+-- BakaSU/compat: __flush_dcache_area not found
+-- BakaSU/compat: policy_mutex found
+-- BakaSU/compat: ns_get_path found
+-- BakaSU/compat: modern dentry_open found
+-- BakaSU/compat: found __NR_compat32_syscalls
+-- BakaSU/compat: ext4_unregister_sysfs found
+-- BakaSU/compat: f_op->read_iter found
+-- BakaSU/compat: iterate_dir found
+-- BakaSU/compat: modern static_key_interface found
+-- BakaSU/compat: d_inode found
+-- BakaSU/compat: inode_lock found
+-- BakaSU/compat: modern errno file found
+-- BakaSU/compat: minmax.h found
+-- BakaSU/compat: overflow.h found
+-- BakaSU/compat: modern proc ns header file found
+-- BakaSU/compat: found modern selinux policydb
+-- BakaSU/compat: found sidtab as reference
+-- BakaSU/compat: found required provide lsm name
+-- BakaSU/compat: found selinux status variables in selinux_state
+-- BakaSU/compat: found selinux_policy struct
+-- BakaSU/compat: found hashtabs is a struct instead of pointer
+-- BakaSU/compat: found symtab_search function
+-- BakaSU/compat: found hashtab_key_params function
+-- BakaSU/compat: found filename_trans_key function
+-- BakaSU/compat: found security_add_hooks
+-- BakaSU/compat: ksu_handle_post_execve hook not found
+-- BakaSU/compat: constify bprm parameter in security_bprm_committed_creds found
+-- BakaSU/compat: key need perm as enum found
+-- BakaSU/compat: modern dentry_open found
+-- BakaSU/compat: extended_perms found
+-- BakaSU/compat: stricter mls_context_to_sid found
+-- BakaSU/compat: found KERNEL_PARAM_OPS_FL_NOARG
+-- BakaSU/compat: found 6.3 inode_setxattr prototype
+-- BakaSU/compat: found isec LABEL_INITIALIZED
+-- BakaSU/compat: found audit_context func
+-- BakaSU/compat: strscpy found
+-- BakaSU/compat: strscpy_pad found
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  GEN     .vmlinux.objs
+  MODPOST vmlinux.symvers
+WARNING: modpost: EXPORT symbol "cpufreq_frequency_table_verify" [vmlinux] version generation failed, symbol will not be versioned.
+Is "cpufreq_frequency_table_verify" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_rcv_saddr_equal" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_rcv_saddr_equal" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_sk_get_local_port_range" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_sk_get_local_port_range" prototyped in <asm/asm-prototypes.h>?
+WARNING: modpost: EXPORT symbol "inet_csk_get_port" [vmlinux] version generation failed, symbol will not be versioned.
+Is "inet_csk_get_port" prototyped in <asm/asm-prototypes.h>?
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+make[4]: Nothing to be done for 'vmlinux.unstripped'.
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make[1]: Leaving directory '/home/runner/work/_temp/out-alioth'
+make: Leaving directory '/home/runner/work/_temp/ack-6.18'
+Cacheable calls:   4260 / 6376 (66.81%)
+  Hits:            4242 / 4260 (99.58%)
+    Direct:         346 / 4242 ( 8.16%)
+    Preprocessed:  3896 / 4242 (91.84%)
+  Misses:            18 / 4260 ( 0.42%)
+Uncacheable calls: 2116 / 6376 (33.19%)
+Local storage:
+  Cache size (GB):  0.2 /  4.0 ( 5.75%)
+  Hits:            4242 / 4260 (99.58%)
+  Misses:            18 / 4260 ( 0.42%)
+total 121M
+-rwxr-xr-x 1 runner runner  50M Dec 29 19:43 Image-console
+-rwxr-xr-x 1 runner runner  50M Dec 29 19:43 Image-full
+-rw-r--r-- 1 runner runner  18M Dec 29 19:43 Image.gz
+-rw-r--r-- 1 runner runner 1.2M Dec 29 19:43 Module.symvers
+-rw-r--r-- 1 runner runner 239K Dec 29 19:20 effective.config
+-rw-r--r-- 1 runner runner 3.3M Dec 29 19:43 msm_kgsl.ko
+-rw-r--r-- 1 runner runner 198K Dec 29 19:20 sm8250-xiaomi-alioth-ack618-console.dtb
+-rw-r--r-- 1 runner runner 198K Dec 29 19:20 sm8250-xiaomi-alioth-ack618.dtb
